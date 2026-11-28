@@ -39,7 +39,7 @@
   <div class="wrap ph-grid">
     <div><p class="crumbs"><a href="/">Home</a> / <a href="/local/services/">Services</a> / Websites</p>
     <h1>A website that makes<span>the phone ring.</span></h1>
-    <p class="lede">A fast, clean site that looks right on a phone and tells people what you do, where you work and how to reach you.</p><div class="actions"><a class="pill pill-white" href="/local/contact/">Get a free audit <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a class="pill pill-ghost" href="/local/book/">Book a 15-min call <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></div><div class="arc-img page-arc"><img src="/img/u/contractor-tablet.webp" alt="A contractor checking a job on a tablet" width="900" height="1600"></div>
+    <p class="lede">A fast, clean site that looks right on a phone and tells people what you do, where you work and how to reach you.</p><div class="actions"><a class="pill pill-white" href="/local/contact/">Get a free audit <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a class="pill pill-ghost" href="/local/book/">Book a 15-min call <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></div><div class="arc-img page-arc"><video class="vid" muted loop playsinline autoplay preload="auto" poster="/img/u/contractor-tablet.webp" aria-label="A contractor checking a job on a tablet"><source src="/img/u/contractor-tablet.webm" type="video/webm"><source src="/img/u/contractor-tablet.mp4" type="video/mp4"></video></div>
   </div>
 </section><section class="band light">
   <div class="wrap split2">
@@ -90,7 +90,7 @@
 function t(o){m.classList.toggle('on',o);b.setAttribute('aria-expanded',o?'true':'false');document.body.style.overflow=o?'hidden':'';}
 b&&b.addEventListener('click',function(){t(true)});c&&c.addEventListener('click',function(){t(false)});
 m&&m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){t(false)})});
-if(/[?&]sent=1/.test(location.search)){var s=document.querySelector('[data-sent]');s&&s.classList.add('on');}})();
+if(/[?&]sent=1/.test(location.search)){var s=document.querySelector('[data-sent]');s&&s.classList.add('on');}var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,vs=document.querySelectorAll('video.vid');if(rm){vs.forEach(function(v){v.removeAttribute('autoplay');v.pause();});}else if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.hasAttribute('data-lazy')){v.preload='auto';v.removeAttribute('data-lazy');}var p=v.play();p&&p.catch(function(){});}else{v.pause();}})},{rootMargin:'200px'});vs.forEach(function(v){io.observe(v)});}})();
 </script>
 </body>
 </html>

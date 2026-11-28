@@ -41,7 +41,7 @@
     <p class="lede">Online Presence Co. crafts websites and Google presence for local trades, driven by strategy, design and technology.</p>
     <a class="pill pill-ghost" href="/local/contact/">Work with us <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
     <div class="hero-grid">
-      <div class="arc-img"><img src="/img/u/contractor-tablet.webp" alt="A contractor checking a job on a tablet" width="900" height="1600" fetchpriority="high"></div>
+      <div class="arc-img"><video class="vid" muted loop playsinline autoplay preload="auto" poster="/img/u/contractor-tablet.webp" aria-label="A contractor checking a job on a tablet"><source src="/img/u/contractor-tablet.webm" type="video/webm"><source src="/img/u/contractor-tablet.mp4" type="video/mp4"></video></div>
       <div class="hero-side">
         <p>Drawing on hands-on work with local businesses, Online Presence Co. builds the online presence that earns the call.</p>
         <ul class="svc-mini"><li>Websites</li><li>Google Business Profile</li><li>Local SEO</li><li>AI search</li><li>Calls, texts &amp; booking</li></ul>
@@ -67,7 +67,7 @@
     <h2 class="h2">Clear solutions built on proven local methods.</h2>
     <div class="svc-grid">
       <div class="acc"><details open><summary><small>01</small>Websites <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary><div class="body"><p>A fast, clean site that looks right on a phone and tells people what you do, where you work and how to reach you. <a href="/local/services/websites/" style="color:#fff;text-decoration:underline">More about websites</a></p><ul><li>Phone-first design</li><li>Tap-to-call + quote form</li><li>Your real photos</li></ul></div></details><details><summary><small>02</small>Google Business Profile <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary><div class="body"><p>We set up or fix your profile: categories, hours, photos and service area, so you show up on the map. <a href="/local/services/google-maps/" style="color:#fff;text-decoration:underline">More about google business profile</a></p><ul><li>Categories &amp; service area</li><li>Photos &amp; posts</li><li>Review requests</li></ul></div></details><details><summary><small>03</small>Local SEO <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary><div class="body"><p>Pages built around what people near you actually search, like your services plus your town. <a href="/local/services/local-seo/" style="color:#fff;text-decoration:underline">More about local seo</a></p><ul><li>Service + town pages</li><li>Schema markup</li><li>Speed fixes</li></ul></div></details><details><summary><small>04</small>AI search <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary><div class="body"><p>Clear, consistent facts so ChatGPT, Gemini and Google AI answers can describe your business correctly. <a href="/local/services/ai-search/" style="color:#fff;text-decoration:underline">More about ai search</a></p><ul><li>Consistent business facts</li><li>Bing &amp; Apple listings</li><li>Answer-ready pages</li></ul></div></details></div>
-      <div class="arc-img"><img src="/img/u/electrician.webp" alt="An electrician at work in a home" width="900" height="1600" loading="lazy"><a class="pill pill-ghost" href="/local/services/">Services <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+      <div class="arc-img"><video class="vid" muted loop playsinline preload="none" data-lazy poster="/img/u/electrician.webp" aria-label="An electrician at work in a home"><source src="/img/u/electrician.webm" type="video/webm"><source src="/img/u/electrician.mp4" type="video/mp4"></video><a class="pill pill-ghost" href="/local/services/">Services <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
     </div>
   </div>
 </section>
@@ -93,7 +93,7 @@
 
 <section class="about light">
   <div class="wrap about-grid">
-    <div class="arc-img"><img src="/img/u/contractor-phone.webp" alt="A contractor on a phone call at a job site" width="900" height="1600" loading="lazy"></div>
+    <div class="arc-img"><video class="vid" muted loop playsinline preload="none" data-lazy poster="/img/u/contractor-phone.webp" aria-label="A contractor on a phone call at a job site"><source src="/img/u/contractor-phone.webm" type="video/webm"><source src="/img/u/contractor-phone.mp4" type="video/mp4"></video></div>
     <div>
       <p class="eyebrow">About us</p>
       <h2 class="h2">We look for local businesses ready to move forward.</h2>
@@ -127,7 +127,7 @@
 function t(o){m.classList.toggle('on',o);b.setAttribute('aria-expanded',o?'true':'false');document.body.style.overflow=o?'hidden':'';}
 b&&b.addEventListener('click',function(){t(true)});c&&c.addEventListener('click',function(){t(false)});
 m&&m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){t(false)})});
-if(/[?&]sent=1/.test(location.search)){var s=document.querySelector('[data-sent]');s&&s.classList.add('on');}})();
+if(/[?&]sent=1/.test(location.search)){var s=document.querySelector('[data-sent]');s&&s.classList.add('on');}var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,vs=document.querySelectorAll('video.vid');if(rm){vs.forEach(function(v){v.removeAttribute('autoplay');v.pause();});}else if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.hasAttribute('data-lazy')){v.preload='auto';v.removeAttribute('data-lazy');}var p=v.play();p&&p.catch(function(){});}else{v.pause();}})},{rootMargin:'200px'});vs.forEach(function(v){io.observe(v)});}})();
 </script>
 </body>
 </html>

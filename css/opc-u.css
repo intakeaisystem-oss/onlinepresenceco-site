@@ -248,3 +248,5 @@ a{color:inherit;text-decoration:none}
 .scard.cta{background:var(--ink);color:#fff}.scard.cta:hover{background:#000}.scard.cta p{color:#bdbdbd}.scard.cta .n{color:#9a9a9a}
 .cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:960px){.cards.c3{grid-template-columns:1fr}}
+
+.arc-img video{width:100%;height:100%;object-fit:cover;display:block}
