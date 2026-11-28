@@ -24,7 +24,7 @@
 <header class="top">
   <div class="wrap">
     <nav aria-label="Main"><a href="/local/services/">Services</a><a href="/local/how-it-works/">How it works</a><a href="/#work">Work</a><a href="/local/faq/">FAQ</a></nav>
-    <a href="/" aria-label="Online Presence Co. home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M51.32 28.82A20 20 0 1 1 33.74 14.08" fill="none" stroke="#fff" stroke-width="9.5" stroke-linecap="round"/><circle cx="47.5" cy="15.5" r="7" fill="#fff"/></svg></a>
+    <a class="brand" href="/" aria-label="Online Presence Co. home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M51.32 28.82A20 20 0 1 1 33.74 14.08" fill="none" stroke="currentColor" stroke-width="9.5" stroke-linecap="round"/><circle cx="47.5" cy="15.5" r="7" fill="#ffc21a"/></svg><span>Online Presence Co.</span></a>
     <div class="right">
       <a class="hide-m" href="tel:+16307650559">(630) 765-0559</a>
       <a class="hide-m link-arrow" href="/local/contact/">Get a free audit <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
@@ -35,7 +35,7 @@
 <div class="mnav" data-mnav><button class="close" aria-label="Close menu" data-close>&times;</button><a href="/local/services/">Services</a><a href="/local/how-it-works/">How it works</a><a href="/#work">Work</a><a href="/local/faq/">FAQ</a><a href="/local/contact/">Free audit</a><a href="/local/book/">Book a call</a><a href="tel:+16307650559">Call (630) 765-0559</a></div>
 <main id="main">
 <section class="page-hero">
-  <div class="lines" aria-hidden="true"><i style="left:62%;top:0;width:1px;height:100%"></i><i style="left:62%;top:0;width:38%;height:70%;border-radius:0 0 0 360px;border-right:0;border-top:0"></i></div>
+  <div class="lines" aria-hidden="true"><svg class="wm" viewBox="0 0 64 64" aria-hidden="true"><path d="M51.32 28.82A20 20 0 1 1 33.74 14.08" fill="none" stroke="currentColor" stroke-width="9.5" stroke-linecap="round"/><circle cx="47.5" cy="15.5" r="7" fill="currentColor"/></svg><i style="left:62%;top:0;width:1px;height:100%"></i><i style="left:62%;top:0;width:38%;height:70%;border-radius:0 0 0 360px;border-right:0;border-top:0"></i></div>
   <div class="wrap ph-grid">
     <div><p class="crumbs"><a href="/">Home</a> / Book a call</p>
     <h1>Book your free<span>15-minute call.</span></h1>
@@ -53,7 +53,7 @@
   <div class="wrap">
     <div class="word" aria-hidden="true">Online Presence</div>
     <div class="cols">
-      <div><p class="fh">Online Presence Co.</p><p>Crystal Lake, IL</p><p>Serving McHenry County</p></div>
+      <div><a class="brand foot-brand" href="/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M51.32 28.82A20 20 0 1 1 33.74 14.08" fill="none" stroke="currentColor" stroke-width="9.5" stroke-linecap="round"/><circle cx="47.5" cy="15.5" r="7" fill="#ffc21a"/></svg><span>Online Presence Co.</span></a><p>Crystal Lake, IL</p><p>Serving McHenry County</p></div>
       <div><p class="fh">Services</p><a href="/local/services/websites/">Websites</a><a href="/local/services/google-maps/">Google Business Profile</a><a href="/local/services/local-seo/">Local SEO</a><a href="/local/services/ai-search/">AI search</a><a href="/local/services/leads/">Calls, texts & booking</a><a href="/local/services/hosting-care/">Hosting & care</a></div>
       <div><p class="fh">Company</p><a href="/local/how-it-works/">How it works</a><a href="/#work">Work</a><a href="/local/faq/">FAQ</a><a href="/guides/">Guides</a><a href="/privacy/">Privacy</a></div>
       <div><p class="fh">Area</p><a href="/local/crystal-lake-mchenry-county/">Crystal Lake &amp; McHenry County</a></div>
@@ -62,6 +62,9 @@
     <div class="base"><span>&copy; 2026 Online Presence Co.</span><a href="#main">&uarr; Back to top</a></div>
   </div>
 </footer>
+<link rel="stylesheet" href="/vendor/chat-bubble/opc-scoped.css">
+<script src="/vendor/chat-bubble/Bubbles.js" defer></script>
+<script src="/js/opc-bot.js" defer></script>
 <script>
 (function(){var b=document.querySelector('[data-burger]'),m=document.querySelector('[data-mnav]'),c=document.querySelector('[data-close]');
 function t(o){m.classList.toggle('on',o);b.setAttribute('aria-expanded',o?'true':'false');document.body.style.overflow=o?'hidden':'';}

@@ -1,0 +1,197 @@
+/* chat-bubble (MIT, dmitrizzle) styles, scoped to .opc-bot-body so they can't touch the page.
+   Generated from setup.css, says.css, reply.css, typing.css (originals kept unchanged). */
+/* setup.css */
+.opc-bot-body .bubble-container {
+	background: #dcdde0;
+	height: 520px;
+	max-width: 750px;
+	width: 100%;
+	margin: 0 auto;
+	overflow: hidden;
+	position: relative;
+}
+.opc-bot-body .bubble-wrap {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	right: -17px;
+	padding: 10px calc(17px + 10px) 30px 10px;
+	overflow-y: scroll;
+	-webkit-overflow-scrolling: touch;
+	-webkit-transform: translate3d(0, 0, 0);
+}
+/* says.css */
+.opc-bot-body .bubble, .opc-bot-body .bubble-typing {
+  color: #212121;
+  background: rgba(255, 255, 255, 0.84);
+  padding: 8px 16px;
+  border-radius: 5px 15px 15px 15px;
+  font-weight: 400;
+  text-transform: none;
+  text-align: left;
+  font-size: 16px;
+  letter-spacing: .5px;
+  margin: 0 0 2px 0;
+  max-width: 65%;
+  float: none;
+  clear: both;
+  line-height: 1.5em;
+  word-break: break-word;
+  transform-origin: left top;
+  transition: all 200ms;
+  box-sizing: content-box;
+}
+.opc-bot-body .bubble .bubble-content {
+  transition: opacity 150ms;
+}
+.opc-bot-body .bubble:not(.say) .bubble-content {
+  opacity: 0;
+}
+.opc-bot-body .bubble-typing.imagine, .opc-bot-body .bubble.imagine {
+  transform: scale(0);
+  transition: all 200ms, height 200ms 1s, padding 200ms 1s;
+}
+.opc-bot-body .bubble.imagine {
+  margin: 0;
+  height: 0;
+  padding: 0;
+}
+.opc-bot-body .bubble .bubble-content img {
+  width: calc(100% + 32px);
+  margin: -8px -16px;
+  overflow: hidden;
+  display: block;
+  border-radius: 5px 15px 15px 15px;
+}
+.opc-bot-body .bubble.history, .opc-bot-body .bubble.history .bubble-content, .opc-bot-body .bubble.history .bubble-content .bubble-button, .opc-bot-body .bubble.history .bubble-content .bubble-button:hover {
+  transition: all 0ms !important;
+}
+.opc-bot-body .bubble.history {
+  opacity: .25;
+}
+/* reply.css */
+.opc-bot-body .bubble.reply {
+  background: transparent;
+  box-shadow: none;
+  float: right;
+  position: relative;
+  transform-origin: right top;
+  margin: 8px 0 10px;
+  padding: 0;
+  max-width: 65%;
+}
+.opc-bot-body .bubble.reply.history {
+  margin: 0 0 2px 0; 
+}
+.opc-bot-body .bubble.reply.say {
+  
+}
+.opc-bot-body .bubble.reply .bubble-content {
+  transition: all 200ms;
+}
+.opc-bot-body .bubble.reply .bubble-content .bubble-button {
+  background: rgba(44, 44, 44, 0.67);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 15px 15px 5px 5px;
+  margin-left: 2px;
+  text-align: center;
+  display: inline-block;
+  float: right;
+  cursor: pointer;
+  transition: all 200ms;
+  text-decoration: none;
+  word-break: normal;
+	box-sizing: content-box;
+  
+  animation-name: "animate-reply";
+  animation-play-state: paused;
+  animation-fill-mode: forwards;
+  
+  transform: translate3d(0px, 0px, 0px);
+  animation-delay: -3s;
+  -ms-animation-delay: -3;
+  -webkit-animation-delay: -3s;
+}
+@keyframes animate-reply {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.opc-bot-body .bubble.reply.say .bubble-content .bubble-button {
+  animation-play-state: running;
+  margin-top: 3px;
+  min-height: 24px;
+  overflow: hidden;
+}
+.opc-bot-body .bubble.reply .bubble-content .bubble-button:first-child {
+  border-radius: 15px 15px 15px 5px;
+  margin-left: 2px;
+}
+.opc-bot-body .bubble.reply .bubble-content .bubble-button:last-child, .opc-bot-body .bubble.reply .bubble-content .bubble-button.bubble-pick {
+  border-radius: 15px 15px 5px 15px;
+}
+.opc-bot-body .bubble.reply.bubble-picked .bubble-content .bubble-button {
+  transform: scale(0) translate3d(0px, 0px, 0px);
+  padding: 0;
+}
+.opc-bot-body .bubble.reply:not(.bubble-picked) .bubble-content .bubble-button:hover, .opc-bot-body .bubble.reply .bubble-content .bubble-button.bubble-pick {
+  background: rgba(44, 44, 44, 1);
+  transform: scale(1) translate3d(0px, 0px, 0px);
+  padding: 8px 16px;
+  height: auto;
+}
+.opc-bot-body .bubble.history .bubble-content .bubble-button, .opc-bot-body .bubble.history.reply:not(.bubble-picked) .bubble-content .bubble-button:hover, .opc-bot-body .bubble.history.reply .bubble-content .bubble-button.bubble-pick {
+  background: rgba(44, 44, 44, 0.67);
+  cursor: default;
+}
+.opc-bot-body .bubble .bubble-content input {
+  background: linear-gradient(193deg, #1faced, #5592dc 100%) !important;
+  box-shadow: 0 0px 1px 0px #000, 0 -1px 0 0px rgba(255, 255, 255, 0.38) inset;
+  text-shadow: 0 1px rgba(0, 0, 0, 0.35);
+  border: 0;
+  outline: 0;
+}
+.opc-bot-body .bubble .bubble-content input::-webkit-input-placeholder {
+  
+  color: rgba(255, 255, 255, .5);
+  text-shadow: none;
+}
+.opc-bot-body .bubble .bubble-content input::-moz-placeholder {
+  
+  color: rgba(255, 255, 255, .5);
+  text-shadow: none;
+}
+.opc-bot-body .bubble .bubble-content input:read-only {
+  background: linear-gradient(166deg, #48121d, #0d4058 100%) !important;
+}
+/* typing.css */
+.opc-bot-body .bubble-typing {
+	width: 38px;
+	padding: 12px 16px;
+	height: 8px;
+}
+.opc-bot-body .dot {
+	background-color: rgb(255,255,255);
+	float: left;
+	height: 7px;
+	margin-left: 4px;
+	width: 7px;
+	animation-name: bounce_dot;
+	animation-duration: 2.24s;
+	animation-iteration-count: infinite;
+	animation-direction: normal;
+	border-radius: 5px;
+}
+.opc-bot-body .dot_1 { animation-delay: 0.45s; }
+.opc-bot-body .dot_2 { animation-delay: 1.05s; }
+.opc-bot-body .dot_3 { animation-delay: 1.35s; }
+@keyframes bounce_dot {
+	0% {}
+	50% { background-color:rgb(0,0,0); }
+	100% {}
+}
