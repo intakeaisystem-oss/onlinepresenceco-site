@@ -18,9 +18,9 @@
   }
   function faq(text) { return { says: [text], reply: [BOOKQ, { question: "More questions", answer: "questions" }, BACK] }; }
   var convo = {
-    ice: { says: ["Hi! I can answer the common questions local business owners ask us.", "What would you like to know?"], reply: MAIN },
+    ice: { says: ["Hi! I can answer the common questions business owners ask us.", "What would you like to know?"], reply: MAIN },
     menu: { says: ["Something else?"], reply: MAIN },
-    services: { says: ["We help local businesses get found and get calls. Pick one:"], reply: [
+    services: { says: ["We help businesses get found and win customers. Pick one:"], reply: [
       { question: "Websites", answer: "svc_websites" }, { question: "Google Business Profile", answer: "svc_gmaps" },
       { question: "Local SEO", answer: "svc_seo" }, { question: "AI search", answer: "svc_ai" },
       { question: "Calls, texts & booking", answer: "svc_leads" }, { question: "Hosting & care", answer: "svc_host" }, BACK] },
@@ -46,7 +46,7 @@
     faq_2: faq("No one can honestly promise a ranking. We fix what makes you hard to find and keep improving it."),
     faq_3: faq("A profile fix is quick; a full site takes longer. Your quote includes a timeline."),
     faq_4: faq("You do. Your domain and content stay yours."),
-    faq_5: faq("Crystal Lake, Illinois. You deal directly with the person doing the work.")
+    faq_5: faq("We're based in Crystal Lake, Illinois and work with businesses across the U.S. You deal directly with the person doing the work.")
   };
 
   var MARK = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M51.32 28.82A20 20 0 1 1 33.74 14.08" fill="none" stroke="currentColor" stroke-width="9.5" stroke-linecap="round"/><circle cx="47.5" cy="15.5" r="7" fill="#ffc21a"/></svg>';
