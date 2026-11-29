@@ -317,3 +317,6 @@ a{color:inherit;text-decoration:none}
 @media print{.opc-bot{display:none}}
 .steps small,.rgrid .yr{color:#b4321a}
 .crumbs a{text-decoration:underline;text-underline-offset:3px}
+.cards.c4{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px var(--pad)}
+.cards.c4 .card.next .shot b{font-size:clamp(24px,2.4vw,34px)}
+@media (max-width:960px){.cards.c4{grid-template-columns:1fr}}
