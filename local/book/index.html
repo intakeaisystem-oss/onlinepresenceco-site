@@ -42,7 +42,40 @@
     <p class="lede">Pick a time that works. We call you and walk through how your business shows up online and what we would fix first.</p></div>
   </div>
 </section><section class="band light"><div class="wrap">
-  <div class="calwrap"><iframe class="cal" src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3XHqAUEU_10PR2BIHtmsfZ-qfx7kbQLAiuohY679Pj5EHn9fZsMWqt2hg8_a6PLkLKmIQ6uL65?gv=true" title="Book a free 15-minute call" loading="eager"></iframe></div>
+  <div class="bk" id="bk" data-api="https://opc-booking-worker.flat-bar-4090.workers.dev">
+    <aside class="bk-side">
+      <svg class="bk-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M51.32 28.82A20 20 0 1 1 33.74 14.08" fill="none" stroke="currentColor" stroke-width="9.5" stroke-linecap="round"/><circle cx="47.5" cy="15.5" r="7" fill="#ffc21a"/></svg>
+      <p class="bk-org">Online Presence Co.</p>
+      <h2>Free 15-minute call</h2>
+      <ul class="bk-meta"><li>15 minutes</li><li>By phone: we call you</li><li>Free, with no obligation</li></ul>
+      <p class="bk-what">We check how you show up on Google, Google Maps and AI search, look at your website on a phone, and tell you what we'd fix first.</p>
+    </aside>
+    <div class="bk-main">
+    <form class="form bk-form" action="https://opc-booking-worker.flat-bar-4090.workers.dev/book" method="POST">
+      <input type="hidden" name="_subject" value="Call booked - onlinepresenceco.com">
+      <input type="hidden" name="slot" value="">
+      <input type="hidden" name="page" value="/local/book/">
+      <input type="hidden" name="local_time" value="">
+      <input type="hidden" name="timezone" value="">
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <fieldset class="full"><legend><span class="bk-n">1</span> Pick a day</legend><div class="bk-days" data-days></div></fieldset>
+      <fieldset class="full"><legend><span class="bk-n">2</span> Pick a time</legend><p class="bk-tz" data-tz></p>
+        <div class="bk-times" data-times></div><p class="bk-err" data-err hidden>Pick a day and a time first.</p></fieldset>
+      <label class="full bk-fallback">Preferred day and time<input name="requested_time" maxlength="80" required placeholder="e.g. Tuesday at 10 a.m. Central"></label>
+      <p class="full bk-chosen" data-chosen role="status" aria-live="polite"></p>
+      <p class="full bk-h"><span class="bk-n">3</span> Your details</p>
+      <label>Your name<input name="name" maxlength="100" required autocomplete="name"></label>
+      <label>Business name<input name="company" maxlength="120" required autocomplete="organization"></label>
+      <label>Phone (we call this number)<input name="phone" type="tel" maxlength="30" required autocomplete="tel" placeholder="(815) 555-0123"></label>
+      <label>Email<input name="email" type="email" maxlength="254" required autocomplete="email"></label>
+      <label class="full">Website (if you have one)<input name="website" type="url" maxlength="200" placeholder="https://"></label>
+      <label class="chk full consent"><input type="checkbox" name="consent" value="yes" required> <span>I agree that Online Presence Co. may contact me about this call by phone, text or email. See the <a href="/privacy/">privacy notice</a>.</span></label>
+      <div class="send"><button class="pill pill-dark" type="submit">Book this time <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><a class="link-arrow" href="tel:+16307650559">or call (630) 765-0559</a></div>
+      <p class="note">You get a confirmation email right away and a reminder 2 hours before. Your details are used only for this call.</p>
+    </form>
+    </div>
+  </div>
+  <script src="/js/opc-book.js" defer></script>
   <div class="steps"><div><small>01</small><h3>Pick a time</h3><p>15 minutes, by phone. We call you at the number you give.</p></div>
   <div><small>02</small><h3>See how you show up</h3><p>Google, Maps, AI search and your website on a phone, checked before the call.</p></div>
   <div><small>03</small><h3>Keep the fix list</h3><p>Free, with no obligation. You decide what happens next.</p></div></div>
