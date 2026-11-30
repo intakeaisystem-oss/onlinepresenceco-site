@@ -348,6 +348,7 @@ a{color:inherit;text-decoration:none}
 .bk-day:hover,.bk-time:hover{border-color:#111}
 .bk-day:focus-visible,.bk-time:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .bk-day[aria-pressed=true],.bk-time[aria-pressed=true]{background:#111;border-color:#111;color:#fff}
+.bk-time.bk-off,.bk-time.bk-off:hover{background:#f3f3f4;border-color:#e4e4e7;color:#a1a1aa;text-decoration:line-through;cursor:not-allowed}
 .bk-day[aria-pressed=true] small,.bk-day[aria-pressed=true] span{color:#d4d4d4}
 .bk-chosen{margin:4px 0 0;padding:14px 16px;border-radius:10px;background:#fff8e1;border:1px solid #ffe08a;font-size:15px;font-weight:600;color:#111}
 .bk-chosen:empty{display:none}

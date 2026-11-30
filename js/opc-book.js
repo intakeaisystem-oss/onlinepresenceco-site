@@ -38,38 +38,46 @@
     return n ? n.value : tz;
   }
 
-  // Build the next DAYS business days that still have a time at least LEAD_MS away.
+  // Only some times are offered each day (same rule as the worker's offeredMins in lib.js; a test checks they match).
+  function offeredMins(dateKey) {
+    var h = function (str) { var x = 2166136261; for (var i = 0; i < str.length; i++) { x ^= str.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x; };
+    var all = []; for (var m = 540; m <= 990; m += 30) all.push(m);
+    var k = 4 + (h(dateKey) % 4);
+    return all.map(function (m) { return [h(dateKey + "#" + m), m]; }).sort(function (a, b) { return a[0] - b[0]; }).slice(0, k).map(function (x) { return x[1]; }).sort(function (a, b) { return a - b; });
+  }
+
+  // Build the next DAYS business days that still have an offered time at least LEAD_MS away.
   var now = Date.now(), t = parts(now, TZ), base = Date.UTC(+t.year, +t.month - 1, +t.day), days = [];
   for (var i = 0; days.length < DAYS && i < 40; i++) {
     var dt = new Date(base + i * 864e5), wd = dt.getUTCDay();
     var y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate();
     var md = ("0" + m).slice(-2) + "-" + ("0" + d).slice(-2);
     if (wd === 0 || wd === 6 || CLOSED.indexOf(md) >= 0) continue;
-    var slots = [];
+    var slots = [], offer = offeredMins(y + "-" + md), anyOpen = false;
     for (var mins = FIRST; mins <= LAST; mins += STEP) {
-      var ms = centralToMs(y, m, d, mins);
-      if (ms >= now + LEAD_MS) slots.push(ms);
+      var ms = centralToMs(y, m, d, mins), ok = offer.indexOf(mins) >= 0;
+      if (ms >= now + LEAD_MS) { slots.push({ ms: ms, ok: ok }); anyOpen = anyOpen || ok; }
     }
-    if (slots.length) days.push({ ms: centralToMs(y, m, d, 12 * 60), slots: slots });
+    if (anyOpen) days.push({ ms: centralToMs(y, m, d, 12 * 60), slots: slots });
   }
 
   fallback.hidden = true;
   tzEl.textContent = "Times are shown in your time zone (" + zoneName(now, userTZ) + ").";
 
   function press(list, btn) {
-    list.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+    list.querySelectorAll("button:not([disabled])").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
   }
   function showTimes(day, btn) {
     press(daysEl, btn);
     timesEl.innerHTML = "";
     current = { day: day, btn: btn };
-    var open = day.slots.filter(function (ms) { return !booked[ms]; });
-    if (!open.length) timesEl.innerHTML = '<p class="muted">This day is full. Pick another day.</p>';
-    open.forEach(function (ms) {
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "bk-time"; b.setAttribute("aria-pressed", "false");
-      b.textContent = fmt(ms, userTZ, { hour: "numeric", minute: "2-digit" });
-      b.addEventListener("click", function () { choose(ms, b); });
+    var open = day.slots.filter(function (s) { return s.ok && !booked[s.ms]; });
+    if (!open.length) { timesEl.innerHTML = '<p class="muted">This day is full. Pick another day.</p>'; return; }
+    day.slots.forEach(function (s) {
+      var ms = s.ms, free = s.ok && !booked[ms], b = document.createElement("button"), label = fmt(ms, userTZ, { hour: "numeric", minute: "2-digit" });
+      b.type = "button"; b.className = free ? "bk-time" : "bk-time bk-off"; b.textContent = label;
+      if (free) { b.setAttribute("aria-pressed", "false"); b.addEventListener("click", function () { choose(ms, b); }); }
+      else { b.disabled = true; b.setAttribute("aria-label", label + ", unavailable"); }
       timesEl.appendChild(b);
     });
   }
