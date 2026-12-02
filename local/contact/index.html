@@ -45,7 +45,7 @@
   </div>
 </section><section class="talk light" id="form">
   <div class="wrap">
-    <div class="sent" data-sent role="status"><b>Thank you. Your request was sent.</b><br>We aim to reply within one business day, by text, call or email. We'll use the phone number or email you gave. <a href="/local/book/" style="text-decoration:underline">Pick a time for a free call now</a>.</div>
+    <div class="sent" data-sent role="status"><b>Thank you. Your request was sent.</b><br>We emailed you a short confirmation. We aim to reply within one business day, by text, call or email, using the phone number or email you gave. <a href="/local/book/" style="text-decoration:underline">Pick a time for a free call now</a>.</div>
     <form class="form" action="https://opc-booking-worker.flat-bar-4090.workers.dev/audit" method="POST">
       <input type="hidden" name="page" value="/local/contact/"><input type="hidden" name="src" value="">
       <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -66,12 +66,12 @@
 <section class="band dark"><div class="wrap split2">
   <div><p class="eyebrow">Or contact us directly</p><h2 class="h2">Prefer to talk?</h2></div>
   <div class="band-body"><p>Book a free 15-minute call, or reach us directly. U.S. Central Time.</p>
-  <ul class="ticks c1"><li><a href="tel:+16307650559">Call or text (630) 765-0559</a></li><li><a href="mailto:info@onlinepresenceco.com">info@onlinepresenceco.com</a></li><li><a href="/local/book/">Book a 15-minute call</a></li></ul></div>
+  <ul class="ticks c1"><li><a href="tel:+16307650559">Call (630) 765-0559</a></li><li><a href="sms:+16307650559">Text (630) 765-0559</a></li><li><a href="mailto:info@onlinepresenceco.com">info@onlinepresenceco.com</a></li><li><a href="/local/book/">Book a 15-minute call</a></li></ul></div>
 </div></section>
 <section class="proof light"><div class="wrap"><p class="eyebrow" style="color:#333">What happens next</p><h2 class="h2">Three simple steps.</h2>
 <div class="steps"><div><small>01</small><h3>We look you up</h3><p>Google, Maps and AI search, and your site on a phone.</p></div>
 <div><small>02</small><h3>We reply</h3><p>With what we found and what we would fix first.</p></div>
-<div><small>03</small><h3>Preview &amp; quote</h3><p>If it's a fit, you see a preview and a written quote.</p></div></div></div></section>
+<div><small>03</small><h3>Written quote</h3><p>If it's a fit, you get a written scope and quote. Nothing is charged before you agree.</p></div></div></div></section>
 </main>
 <footer class="foot">
   <div class="wrap">
@@ -94,7 +94,7 @@
 function t(o){m.classList.toggle('on',o);b.setAttribute('aria-expanded',o?'true':'false');document.body.style.overflow=o?'hidden':'';}
 b&&b.addEventListener('click',function(){t(true)});c&&c.addEventListener('click',function(){t(false)});
 m&&m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){t(false)})});
-try{var q=new URLSearchParams(location.search),a=[];['utm_source','utm_medium','utm_campaign','utm_content','fbclid','gclid','wbraid','gbraid'].forEach(function(k){var v=q.get(k);if(v)a.push(k+'='+(/clid|braid/.test(k)?'1':v.slice(0,60)));});var r=document.referrer;if(!a.length&&r&&r.indexOf(location.host)<0&&!localStorage.getItem('opc_src'))a.push('ref='+r.split('/')[2]);if(a.length)localStorage.setItem('opc_src',a.join(';'));var sv=localStorage.getItem('opc_src')||'';document.querySelectorAll('input[name="src"]').forEach(function(i){i.value=sv;});}catch(e){}if(/[?&]sent=1/.test(location.search)){var s=document.querySelector('[data-sent]');s&&s.classList.add('on');try{if(sessionStorage.getItem('opc_audit')){sessionStorage.removeItem('opc_audit');window.fbq&&fbq('track','Lead');}}catch(e){}}document.querySelectorAll('form[action$="/audit"]').forEach(function(f){f.addEventListener('submit',function(){try{sessionStorage.setItem('opc_audit','1');}catch(e){}});});var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,vs=document.querySelectorAll('video.vid');if(rm){vs.forEach(function(v){v.removeAttribute('autoplay');v.pause();});}else if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.hasAttribute('data-lazy')){v.preload='auto';v.removeAttribute('data-lazy');}var p=v.play();p&&p.catch(function(){});}else{v.pause();}})},{rootMargin:'200px'});vs.forEach(function(v){io.observe(v)});}})();
+try{var q=new URLSearchParams(location.search),a=[];['utm_source','utm_medium','utm_campaign','utm_content','fbclid','gclid','wbraid','gbraid'].forEach(function(k){var v=q.get(k);if(v)a.push(k+'='+(/clid|braid/.test(k)?'1':v.slice(0,60)));});var r=document.referrer;if(!a.length&&r&&r.indexOf(location.host)<0&&!localStorage.getItem('opc_src'))a.push('ref='+r.split('/')[2]);if(a.length){localStorage.setItem('opc_src',a.join(';'));localStorage.setItem('opc_src_t',String(Date.now()));}var sv=localStorage.getItem('opc_src')||'',st=+localStorage.getItem('opc_src_t')||0;if(sv&&st&&Date.now()-st>2592e6){sv='';localStorage.removeItem('opc_src');localStorage.removeItem('opc_src_t');}document.querySelectorAll('input[name="src"]').forEach(function(i){i.value=sv;});}catch(e){}if(/[?&]sent=1/.test(location.search)){var s=document.querySelector('[data-sent]');s&&s.classList.add('on');try{if(sessionStorage.getItem('opc_audit')){sessionStorage.removeItem('opc_audit');window.fbq&&fbq('track','Lead',{content_name:'audit-request'});}}catch(e){}}document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[href^="tel:"],a[href^="sms:"],a[href^="mailto:"]');if(l&&window.fbq)fbq('track','Contact',{content_name:l.getAttribute('href').split(':')[0]});},true);document.querySelectorAll('form[action$="/audit"]').forEach(function(f){f.addEventListener('submit',function(){try{sessionStorage.setItem('opc_audit','1');}catch(e){}});});var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,vs=document.querySelectorAll('video.vid');if(rm){vs.forEach(function(v){v.removeAttribute('autoplay');v.pause();});}else if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.hasAttribute('data-lazy')){v.preload='auto';v.removeAttribute('data-lazy');}var p=v.play();p&&p.catch(function(){});}else{v.pause();}})},{rootMargin:'200px'});vs.forEach(function(v){io.observe(v)});}})();
 </script>
 </body>
 </html>

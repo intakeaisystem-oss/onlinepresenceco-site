@@ -41,7 +41,7 @@
   <div class="wrap ph-grid">
     <div><p class="crumbs"><a href="/">Home</a> / Book a call</p>
     <h1>Book your free<span>15-minute call.</span></h1>
-    <p class="lede">Pick a time that works. We call you and walk through how your business shows up online and what we would fix first.</p></div>
+    <p class="lede">This call is your free audit. Pick a time: we check your Google listing, Google Maps, AI search and your website on a phone before we call, then walk you through what we would fix first.</p></div>
   </div>
 </section><section class="band light"><div class="wrap">
   <div class="bk" id="bk" data-api="https://opc-booking-worker.flat-bar-4090.workers.dev">
@@ -70,10 +70,10 @@
       <label>Business name<input name="company" maxlength="120" required autocomplete="organization"></label>
       <label>Phone (we call this number)<input name="phone" type="tel" maxlength="30" required autocomplete="tel" placeholder="(815) 555-0123"></label>
       <label>Email<input name="email" type="email" maxlength="254" required autocomplete="email"></label>
-      <label class="full">Website (if you have one)<input name="website" type="url" maxlength="200" placeholder="https://"></label>
+      <label class="full">Website (if you have one)<input name="website" type="text" inputmode="url" autocapitalize="off" autocomplete="url" maxlength="200" placeholder="yourbusiness.com"></label>
       <label class="chk full consent"><input type="checkbox" name="consent" value="yes" required> <span>I agree that Online Presence Co. may contact me about this call by phone, text or email. See the <a href="/privacy/">privacy notice</a>.</span></label>
       <div class="send"><button class="pill pill-dark" type="submit">Book this time <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><a class="link-arrow" href="tel:+16307650559">or call (630) 765-0559</a></div>
-      <p class="note">You get a confirmation email right away and a reminder 2 hours before. Your details are used only for this call.</p>
+      <p class="note">You get a confirmation email right away and a reminder before the call. We call from (630) 765-0559. Your details are used only for this call.</p>
     </form>
     </div>
   </div>
@@ -81,7 +81,7 @@
   <div class="steps"><div><small>01</small><h3>Pick a time</h3><p>15 minutes, by phone. We call you at the number you give.</p></div>
   <div><small>02</small><h3>See how you show up</h3><p>Google, Maps, AI search and your website on a phone, checked before the call.</p></div>
   <div><small>03</small><h3>Keep the fix list</h3><p>Free, with no obligation. You decide what happens next.</p></div></div>
-  <p class="muted" style="margin-top:30px">No time that works? Call or text <a href="tel:+16307650559" style="text-decoration:underline">(630) 765-0559</a> or <a href="/local/contact/" style="text-decoration:underline">send your details instead</a>.</p>
+  <p class="muted" style="margin-top:30px">No time that works? <a href="tel:+16307650559" style="text-decoration:underline">Call (630) 765-0559</a>, <a href="sms:+16307650559" style="text-decoration:underline">text us</a> or <a href="/local/contact/" style="text-decoration:underline">send your details instead</a>.</p>
 </div></section>
 </main>
 <footer class="foot">
@@ -105,7 +105,7 @@
 function t(o){m.classList.toggle('on',o);b.setAttribute('aria-expanded',o?'true':'false');document.body.style.overflow=o?'hidden':'';}
 b&&b.addEventListener('click',function(){t(true)});c&&c.addEventListener('click',function(){t(false)});
 m&&m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){t(false)})});
-try{var q=new URLSearchParams(location.search),a=[];['utm_source','utm_medium','utm_campaign','utm_content','fbclid','gclid','wbraid','gbraid'].forEach(function(k){var v=q.get(k);if(v)a.push(k+'='+(/clid|braid/.test(k)?'1':v.slice(0,60)));});var r=document.referrer;if(!a.length&&r&&r.indexOf(location.host)<0&&!localStorage.getItem('opc_src'))a.push('ref='+r.split('/')[2]);if(a.length)localStorage.setItem('opc_src',a.join(';'));var sv=localStorage.getItem('opc_src')||'';document.querySelectorAll('input[name="src"]').forEach(function(i){i.value=sv;});}catch(e){}if(/[?&]sent=1/.test(location.search)){var s=document.querySelector('[data-sent]');s&&s.classList.add('on');try{if(sessionStorage.getItem('opc_audit')){sessionStorage.removeItem('opc_audit');window.fbq&&fbq('track','Lead');}}catch(e){}}document.querySelectorAll('form[action$="/audit"]').forEach(function(f){f.addEventListener('submit',function(){try{sessionStorage.setItem('opc_audit','1');}catch(e){}});});var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,vs=document.querySelectorAll('video.vid');if(rm){vs.forEach(function(v){v.removeAttribute('autoplay');v.pause();});}else if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.hasAttribute('data-lazy')){v.preload='auto';v.removeAttribute('data-lazy');}var p=v.play();p&&p.catch(function(){});}else{v.pause();}})},{rootMargin:'200px'});vs.forEach(function(v){io.observe(v)});}})();
+try{var q=new URLSearchParams(location.search),a=[];['utm_source','utm_medium','utm_campaign','utm_content','fbclid','gclid','wbraid','gbraid'].forEach(function(k){var v=q.get(k);if(v)a.push(k+'='+(/clid|braid/.test(k)?'1':v.slice(0,60)));});var r=document.referrer;if(!a.length&&r&&r.indexOf(location.host)<0&&!localStorage.getItem('opc_src'))a.push('ref='+r.split('/')[2]);if(a.length){localStorage.setItem('opc_src',a.join(';'));localStorage.setItem('opc_src_t',String(Date.now()));}var sv=localStorage.getItem('opc_src')||'',st=+localStorage.getItem('opc_src_t')||0;if(sv&&st&&Date.now()-st>2592e6){sv='';localStorage.removeItem('opc_src');localStorage.removeItem('opc_src_t');}document.querySelectorAll('input[name="src"]').forEach(function(i){i.value=sv;});}catch(e){}if(/[?&]sent=1/.test(location.search)){var s=document.querySelector('[data-sent]');s&&s.classList.add('on');try{if(sessionStorage.getItem('opc_audit')){sessionStorage.removeItem('opc_audit');window.fbq&&fbq('track','Lead',{content_name:'audit-request'});}}catch(e){}}document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[href^="tel:"],a[href^="sms:"],a[href^="mailto:"]');if(l&&window.fbq)fbq('track','Contact',{content_name:l.getAttribute('href').split(':')[0]});},true);document.querySelectorAll('form[action$="/audit"]').forEach(function(f){f.addEventListener('submit',function(){try{sessionStorage.setItem('opc_audit','1');}catch(e){}});});var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,vs=document.querySelectorAll('video.vid');if(rm){vs.forEach(function(v){v.removeAttribute('autoplay');v.pause();});}else if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.hasAttribute('data-lazy')){v.preload='auto';v.removeAttribute('data-lazy');}var p=v.play();p&&p.catch(function(){});}else{v.pause();}})},{rootMargin:'200px'});vs.forEach(function(v){io.observe(v)});}})();
 </script>
 </body>
 </html>

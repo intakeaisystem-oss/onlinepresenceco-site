@@ -127,13 +127,20 @@
     subjInput.value = "Call booked: " + reqInput.value + (name ? " - " + name : "");
     var data = {};
     new FormData(form).forEach(function (v, k) { data[k] = v; });
+    var eid = "bk-" + pick + "-" + Math.random().toString(36).slice(2, 8);   // ties this booking to the Meta events fired on the thanks page
+    data.event_id = eid;
+    try { sessionStorage.setItem("opc_eid", eid); } catch (e2) {}
     sendBtn.disabled = true; sendBtn.setAttribute("aria-busy", "true");
     fetch(API + "/book", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); })
       .then(function (res) {
-        if (res.j.ok) { location.href = "/local/book/thanks/"; return; }
+        if (res.j.ok) {
+          if (res.j.quiet) { try { sessionStorage.removeItem("opc_booking"); } catch (e3) {} }   // spam trap: no conversion is counted
+          location.href = "/local/book/thanks/" + (res.j.confirmed === false ? "?c=0" : ""); return;
+        }
         sendBtn.disabled = false; sendBtn.removeAttribute("aria-busy");
         if (res.status === 409) { pick = null; say("Someone just booked that time. Please pick another."); loadBooked(); return; }
+        if (res.status === 429) { say("Too many tries from this connection. Please call or text (630) 765-0559 and we'll book you in."); return; }
         say("That didn't go through (" + (res.j.error || "error") + "). Please check your details, or call or text (630) 765-0559.");
       })
       .catch(function () {
