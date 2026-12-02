@@ -361,3 +361,5 @@ a{color:inherit;text-decoration:none}
 .bk-fallback[hidden],.bk-err[hidden]{display:none!important}
 @media (hover:none){.bk-day:hover,.bk-time:hover{border-color:#c3c4c7}.bk-day[aria-pressed=true]:hover,.bk-time[aria-pressed=true]:hover{border-color:#111}}
 .bk>*,.bk-form>*,.bk-form fieldset{min-width:0}
+.pill[aria-busy=true]{opacity:.6;cursor:progress}
+.sent[data-sent].on~form{display:none}

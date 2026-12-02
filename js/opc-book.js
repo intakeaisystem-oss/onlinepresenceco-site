@@ -91,7 +91,7 @@
     localInput.value = mine + " (" + zoneName(ms, userTZ) + ")";
     zoneInput.value = userTZ;
     chosenEl.textContent = mine + " · 15-minute call";
-    errEl.hidden = true;
+    errEl.hidden = true; if (root.querySelector("[data-err2]")) root.querySelector("[data-err2]").hidden = true;
     try { sessionStorage.setItem("opc_booking", mine); } catch (e) {}
   }
 
@@ -109,7 +109,18 @@
     if (idx === 0) showTimes(day, b);
   });
 
-  function say(msg) { errEl.textContent = msg; errEl.hidden = false; }
+  var errEl2 = root.querySelector("[data-err2]");
+  function say(msg) {
+    errEl.textContent = msg; errEl.hidden = false;
+    if (errEl2) { errEl2.textContent = msg; errEl2.hidden = false; try { errEl2.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }
+  }
+  function busy(on) {
+    if (on) { sendBtn.setAttribute("data-label", sendBtn.innerHTML); sendBtn.disabled = true; sendBtn.setAttribute("aria-busy", "true"); sendBtn.textContent = "Booking\u2026"; }
+    else { sendBtn.disabled = false; sendBtn.removeAttribute("aria-busy"); if (sendBtn.getAttribute("data-label")) sendBtn.innerHTML = sendBtn.getAttribute("data-label"); }
+  }
+  var WHY = { "bad phone": "Please check your phone number.", "bad email": "Please check your email address.",
+    "missing details": "Please fill in your name, business, phone and email.", "no consent": "Please tick the box so we can contact you about the call.",
+    "too soon": "That time is too close now. Please pick a later one.", "unavailable": "That time is no longer open. Please pick another." };
   function loadBooked() {
     if (!API) return;
     fetch(API + "/slots", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
@@ -130,7 +141,7 @@
     var eid = "bk-" + pick + "-" + Math.random().toString(36).slice(2, 8);   // ties this booking to the Meta events fired on the thanks page
     data.event_id = eid;
     try { sessionStorage.setItem("opc_eid", eid); } catch (e2) {}
-    sendBtn.disabled = true; sendBtn.setAttribute("aria-busy", "true");
+    busy(true);
     fetch(API + "/book", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); })
       .then(function (res) {
@@ -138,13 +149,13 @@
           if (res.j.quiet) { try { sessionStorage.removeItem("opc_booking"); } catch (e3) {} }   // spam trap: no conversion is counted
           location.href = "/local/book/thanks/" + (res.j.confirmed === false ? "?c=0" : ""); return;
         }
-        sendBtn.disabled = false; sendBtn.removeAttribute("aria-busy");
-        if (res.status === 409) { pick = null; say("Someone just booked that time. Please pick another."); loadBooked(); return; }
+        busy(false);
+        if (res.status === 409) { pick = null; chosenEl.textContent = ""; say("Someone just booked that time. Please pick another."); loadBooked(); daysEl.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
         if (res.status === 429) { say("Too many tries from this connection. Please call or text (630) 765-0559 and we'll book you in."); return; }
-        say("That didn't go through (" + (res.j.error || "error") + "). Please check your details, or call or text (630) 765-0559.");
+        say((WHY[res.j.error] || "That didn't go through.") + " Or call or text (630) 765-0559 and we'll book you in.");
       })
       .catch(function () {
-        sendBtn.disabled = false; sendBtn.removeAttribute("aria-busy");
+        busy(false);
         say("We couldn't reach the booking system. Please call or text (630) 765-0559.");
       });
   });
