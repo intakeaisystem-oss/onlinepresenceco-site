@@ -363,3 +363,6 @@ a{color:inherit;text-decoration:none}
 .bk>*,.bk-form>*,.bk-form fieldset{min-width:0}
 .pill[aria-busy=true]{opacity:.6;cursor:progress}
 .sent[data-sent].on~form{display:none}
+
+/* Booking page on phones: calendar on the first screen (ad visitors land here). */
+@media (max-width:900px){.bk-hero{padding:96px 0 26px}.bk-hero h1{font-size:34px;margin-bottom:12px}.bk-hero .lede{font-size:15px;line-height:1.45;margin:0}.bk-hero .lines{display:none}.bk-hero+.band{padding-top:18px}.bk-side{order:2}.bk-main{order:1;padding:20px 16px}.bk-side .bk-mark{display:none}}
