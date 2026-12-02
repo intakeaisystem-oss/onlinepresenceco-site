@@ -120,7 +120,8 @@
   }
   var WHY = { "bad phone": "Please check your phone number.", "bad email": "Please check your email address.",
     "missing details": "Please fill in your name, business, phone and email.", "no consent": "Please tick the box so we can contact you about the call.",
-    "too soon": "That time is too close now. Please pick a later one.", "unavailable": "That time is no longer open. Please pick another." };
+    "too soon": "That time is too close now. Please pick a later one.", "too far ahead": "That time is not open yet. Please pick an earlier one.",
+    "too many tries": "Too many tries from this connection.", "unavailable": "That time is no longer open. Please pick another." };
   function loadBooked() {
     if (!API) return;
     fetch(API + "/slots", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
@@ -130,6 +131,7 @@
   }
   loadBooked();
   var sendBtn = form.querySelector('button[type="submit"]');
+  window.addEventListener("pageshow", function (ev) { if (ev.persisted) busy(false); });   // back button: the button must not stay on "Booking..."
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!pick) { say("Pick a day and a time first."); daysEl.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
@@ -146,7 +148,8 @@
       .then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); })
       .then(function (res) {
         if (res.j.ok) {
-          if (res.j.quiet) { try { sessionStorage.removeItem("opc_booking"); } catch (e3) {} }   // spam trap: no conversion is counted
+          // Only a booking the worker accepted counts as a conversion on the thanks page (not a picked-but-unsent time, not the spam trap).
+          try { if (res.j.quiet) sessionStorage.removeItem("opc_booking"); else sessionStorage.setItem("opc_booked", sessionStorage.getItem("opc_booking") || String(pick)); } catch (e3) {}
           location.href = "/local/book/thanks/" + (res.j.confirmed === false ? "?c=0" : ""); return;
         }
         busy(false);
