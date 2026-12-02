@@ -32,7 +32,7 @@
            reply: [BOOKQ, { question: "Talk to a person", answer: "person" }, BACK] },
     book: { says: ["Pick a time that works. We call you, walk through how your business shows up online and what we would fix first.", BOOK],
             reply: [{ question: "Free audit instead", answer: "gap" }, BACK] },
-    person: { says: ["A real person reads every message. Call, text, email or book a call:",
+    person: { says: ["A real person answers every call, text and email. Pick one:",
               '<a class="opc-chat-link" href="tel:+16307650559">(630) 765-0559</a> (call or text)<br><a class="opc-chat-link" href="mailto:info@onlinepresenceco.com">info@onlinepresenceco.com</a><br>' + BOOK],
               reply: [BACK] },
     svc_websites: svc("A fast site built for phones that says what you do, where you work and how to reach you, with your real photos.", "websites"),
