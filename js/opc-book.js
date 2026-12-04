@@ -5,7 +5,7 @@
   var root = document.getElementById("bk");
   if (!root) return;
   var form = root.querySelector("form");
-  var TZ = "America/Chicago", FIRST = 9 * 60, LAST = 16 * 60 + 30, STEP = 30, DAYS = 10, LEAD_MS = 3 * 3600e3;
+  var TZ = "America/Chicago", FIRST = 9 * 60, LAST = 16 * 60 + 30, STEP = 30, DAYS = 20, LEAD_MS = 3 * 3600e3;
   var CLOSED = ["12-24", "12-25", "12-31", "01-01", "07-04"];
   var userTZ = (Intl.DateTimeFormat().resolvedOptions().timeZone) || TZ;
   var daysEl = root.querySelector("[data-days]"), timesEl = root.querySelector("[data-times]");
@@ -45,13 +45,13 @@
   function offeredMins(dateKey) {
     var h = function (str) { var x = 2166136261; for (var i = 0; i < str.length; i++) { x ^= str.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x; };
     var all = []; for (var m = 540; m <= 990; m += 30) all.push(m);
-    var k = 4 + (h(dateKey) % 4);
+    var k = 10 + (h(dateKey) % 5);
     return all.map(function (m) { return [h(dateKey + "#" + m), m]; }).sort(function (a, b) { return a[0] - b[0]; }).slice(0, k).map(function (x) { return x[1]; }).sort(function (a, b) { return a - b; });
   }
 
   // Build the next DAYS business days that still have an offered time at least LEAD_MS away.
   var now = Date.now(), t = parts(now, TZ), base = Date.UTC(+t.year, +t.month - 1, +t.day), days = [];
-  for (var i = 0; days.length < DAYS && i < 40; i++) {
+  for (var i = 0; days.length < DAYS && i < 50; i++) {
     var dt = new Date(base + i * 864e5), wd = dt.getUTCDay();
     var y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate();
     var md = ("0" + m).slice(-2) + "-" + ("0" + d).slice(-2);
