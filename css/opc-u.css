@@ -366,3 +366,5 @@ a{color:inherit;text-decoration:none}
 
 /* Booking page on phones: calendar on the first screen (ad visitors land here). */
 @media (max-width:900px){.bk-hero{padding:96px 0 26px}.bk-hero h1{font-size:34px;margin-bottom:12px}.bk-hero .lede{font-size:15px;line-height:1.45;margin:0}.bk-hero .lines{display:none}.bk-hero+.band{padding-top:18px}.bk-side{order:2}.bk-main{order:1;padding:20px 16px}.bk-side .bk-mark{display:none}}
+/* booking picker: space held before the script draws days and times, so the form does not jump (CLS) */
+.bk-js .bk-fallback{display:none}.bk-days{min-height:92px}.bk-tz{min-height:1.5em}.bk-times{min-height:108px;align-content:start}@media (max-width:600px){.bk-tz{min-height:39px}}

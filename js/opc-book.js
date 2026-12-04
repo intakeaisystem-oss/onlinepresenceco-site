@@ -16,9 +16,12 @@
   var API = root.getAttribute("data-api"), slotInput = form.querySelector('[name="slot"]');
   var pick = null, booked = {}, current = null;
 
+  // One formatter per option set, reused: building one costs about 0.5 ms and the picker used to build several hundred.
+  var dtfs = {};
+  function dtf(opts) { var k = JSON.stringify(opts); return dtfs[k] || (dtfs[k] = new Intl.DateTimeFormat("en-US", opts)); }
   function parts(ms, tz) {
     var o = {};
-    new Intl.DateTimeFormat("en-US", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit",
+    dtf({ timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit",
       hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(ms))
       .forEach(function (p) { o[p.type] = p.value; });
     return o;
@@ -31,9 +34,9 @@
     }
     return g;
   }
-  function fmt(ms, tz, opts) { return new Intl.DateTimeFormat("en-US", Object.assign({ timeZone: tz }, opts)).format(new Date(ms)); }
+  function fmt(ms, tz, opts) { return dtf(Object.assign({ timeZone: tz }, opts)).format(new Date(ms)); }
   function zoneName(ms, tz) {
-    var n = new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "long" }).formatToParts(new Date(ms))
+    var n = dtf({ timeZone: tz, timeZoneName: "long" }).formatToParts(new Date(ms))
       .filter(function (p) { return p.type === "timeZoneName"; })[0];
     return n ? n.value : tz;
   }
@@ -73,11 +76,12 @@
     current = { day: day, btn: btn };
     var open = day.slots.filter(function (s) { return s.ok && !booked[s.ms]; });
     if (!open.length) { timesEl.innerHTML = '<p class="muted">This day is full. Pick another day.</p>'; return; }
-    day.slots.forEach(function (s) {
-      var ms = s.ms, free = s.ok && !booked[ms], b = document.createElement("button"), label = fmt(ms, userTZ, { hour: "numeric", minute: "2-digit" });
-      b.type = "button"; b.className = free ? "bk-time" : "bk-time bk-off"; b.textContent = label;
-      if (free) { b.setAttribute("aria-pressed", "false"); b.addEventListener("click", function () { choose(ms, b); }); }
-      else { b.disabled = true; b.setAttribute("aria-label", label + ", unavailable"); }
+    // Only open times are drawn. Crossed-off times read as other people's bookings, which they are not.
+    open.forEach(function (s) {
+      var ms = s.ms, b = document.createElement("button");
+      b.type = "button"; b.className = "bk-time"; b.textContent = fmt(ms, userTZ, { hour: "numeric", minute: "2-digit" });
+      b.setAttribute("aria-pressed", ms === pick ? "true" : "false");
+      b.addEventListener("click", function () { choose(ms, b); });
       timesEl.appendChild(b);
     });
   }
@@ -101,7 +105,7 @@
   days.forEach(function (day, idx) {
     var b = document.createElement("button");
     b.type = "button"; b.className = "bk-day"; b.setAttribute("aria-pressed", "false");
-    b.setAttribute("aria-label", fmt(day.ms, TZ, { weekday: "long", month: "long", day: "numeric" }));
+    b.title = fmt(day.ms, TZ, { weekday: "long", month: "long", day: "numeric" });
     b.innerHTML = "<small>" + fmt(day.ms, TZ, { weekday: "short" }) + "</small><b>" + fmt(day.ms, TZ, { day: "numeric" }) +
       "</b><span>" + fmt(day.ms, TZ, { month: "short" }) + "</span>";
     b.addEventListener("click", function () { showTimes(day, b); });

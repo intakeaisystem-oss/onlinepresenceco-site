@@ -2,19 +2,19 @@
    Engine: chat-bubble by dmitrizzle (MIT), /vendor/chat-bubble/. Conversation adapted from /chat/local.json. */
 (function () {
   var BOOK = '<a class="opc-chat-link" href="/local/book/">Book a free 15-minute call →</a>';
-  var AUDIT = '<a class="opc-chat-link" href="/local/contact/">Open the free audit form →</a>';
+  var AUDIT = '<a class="opc-chat-link" href="/local/contact/">Send your details →</a>';
   var BACK = { question: "← Back to menu", answer: "menu" };
   var BOOKQ = { question: "📅 Book a call", answer: "book" };
-  var MAIN = [
-    { question: "What do you offer?", answer: "services" },
+  var MAIN = [   // the chat draws reply buttons bottom-up: the last one sits on top
+    { question: "Send details instead", answer: "gap" },
+    { question: "Talk to a person", answer: "person" },
     { question: "Common questions", answer: "questions" },
-    { question: "Free audit", answer: "gap" },
-    BOOKQ,
-    { question: "Talk to a person", answer: "person" }
+    { question: "What do you offer?", answer: "services" },
+    BOOKQ
   ];
   function svc(text, slug) {
     return { says: [text, '<a class="opc-chat-link" href="/local/services/' + slug + '/">Read more →</a>'],
-             reply: [BOOKQ, { question: "Other services", answer: "services" }, { question: "Free audit", answer: "gap" }, BACK] };
+             reply: [BOOKQ, { question: "Other services", answer: "services" }, BACK] };
   }
   function faq(text) { return { says: [text], reply: [BOOKQ, { question: "More questions", answer: "questions" }, BACK] }; }
   var convo = {
@@ -28,10 +28,10 @@
       { question: "Do I need a whole new website?", answer: "faq_0" }, { question: "What does it cost?", answer: "faq_1" },
       { question: "Can you get me to #1 on Google?", answer: "faq_2" }, { question: "How long does it take?", answer: "faq_3" },
       { question: "Who owns the website?", answer: "faq_4" }, { question: "Where are you based?", answer: "faq_5" }, BACK] },
-    gap: { says: ["The audit is free and there is no commitment.", "Send your business name and town. We check Google, Maps and AI search and tell you what we find.", AUDIT],
+    gap: { says: ["No time that suits you? Send your business name and town instead.", "We check Google, Maps and AI search and reply within one business day. Free, no commitment.", AUDIT],
            reply: [BOOKQ, { question: "Talk to a person", answer: "person" }, BACK] },
     book: { says: ["Pick a time that works. We call you, walk through how your business shows up online and what we would fix first.", BOOK],
-            reply: [{ question: "Free audit instead", answer: "gap" }, BACK] },
+            reply: [{ question: "Send details instead", answer: "gap" }, BACK] },
     person: { says: ["A real person answers every call, text and email. Pick one:",
               '<a class="opc-chat-link" href="tel:+16307650559">(630) 765-0559</a> (call or text)<br><a class="opc-chat-link" href="mailto:info@onlinepresenceco.com">info@onlinepresenceco.com</a><br>' + BOOK],
               reply: [BACK] },
@@ -41,8 +41,8 @@
     svc_ai: svc("Clear, consistent facts so ChatGPT, Gemini and Google AI answers can describe you correctly. No one can guarantee a mention.", "ai-search"),
     svc_leads: svc("Tap-to-call and text buttons, a short request form, and every request sent to you right away.", "leads"),
     svc_host: svc("We host your site, keep it secure and update it when your business changes.", "hosting-care"),
-    faq_0: faq("Not always. Sometimes fixing your Google profile and a few pages does more. The free audit tells you which."),
-    faq_1: faq("It depends on what you need, so there is no one-size price. You get a clear written quote after your audit, before any work starts."),
+    faq_0: faq("Not always. Sometimes fixing your Google profile and a few pages does more. The free call tells you which."),
+    faq_1: faq("It depends on what you need, so there is no one-size price. You get a clear written quote after the free call, before any work starts."),
     faq_2: faq("No one can honestly promise a ranking. We fix what makes you hard to find and keep improving it."),
     faq_3: faq("A profile fix is quick; a full site takes longer. Your quote includes a timeline."),
     faq_4: faq("You do. Your domain and content stay yours."),
