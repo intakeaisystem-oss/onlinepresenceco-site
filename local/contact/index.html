@@ -47,7 +47,7 @@
 </section><section class="talk light" id="form">
   <div class="wrap">
     <div class="sent" data-sent role="status"><b>Thank you. Your request was sent.</b><br>We emailed you a short confirmation. We aim to reply within one business day, by text, call or email, using the phone number or email you gave. <a href="/local/book/" style="text-decoration:underline">Pick a time for a free call now</a>.</div>
-    <div class="sent" data-error role="alert"><b>That did not go through.</b><br>Please try again, or call or text <a href="tel:+16307650559" style="text-decoration:underline">(630) 765-0559</a> and we will take it from there.</div>
+    <div class="sent" data-error role="alert"><b data-why>That did not go through.</b><br>Please try again, or call or text <a href="tel:+16307650559" style="text-decoration:underline">(630) 765-0559</a> and we will take it from there.</div>
     <form class="form" action="https://opc-booking-worker.flat-bar-4090.workers.dev/audit" method="POST">
       <input type="hidden" name="page" value="/local/contact/"><input type="hidden" name="src" value=""><input type="hidden" name="consent_version" value="site-2026-12-01">
       <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -61,8 +61,9 @@
       <label class="full">Anything we should know? (optional)<textarea name="message" rows="3" maxlength="3000"></textarea></label>
       <label class="chk full consent"><input type="checkbox" name="consent" value="yes" required> <span>I agree that Online Presence Co. may call, text and email me at the number and address above about my request and its services. Consent is not a condition of buying anything. Message and data rates may apply. Reply STOP to opt out. See the <a href="/privacy/">privacy notice</a>.</span></label>
       <div class="send"><button class="pill pill-dark" type="submit">Send my audit request <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><a class="link-arrow" href="tel:+16307650559">or call (630) 765-0559</a></div>
-      <p class="note">We aim to reply within one business day. Your details are used only for this request.</p>
+      <p class="note">We aim to reply within one business day. We never sell your details.</p>
     </form>
+    <script src="/js/opc-form.js" defer></script>
   </div>
 </section>
 <section class="band dark"><div class="wrap split2">

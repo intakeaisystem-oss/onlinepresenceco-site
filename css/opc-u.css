@@ -368,3 +368,8 @@ a{color:inherit;text-decoration:none}
 @media (max-width:900px){.bk-hero{padding:96px 0 26px}.bk-hero h1{font-size:34px;margin-bottom:12px}.bk-hero .lede{font-size:15px;line-height:1.45;margin:0}.bk-hero .lines{display:none}.bk-hero+.band{padding-top:18px}.bk-side{order:2}.bk-main{order:1;padding:20px 16px}.bk-side .bk-mark{display:none}}
 /* booking picker: space held before the script draws days and times, so the form does not jump (CLS) */
 .bk-js .bk-fallback{display:none}.bk-days{min-height:92px}.bk-tz{min-height:1.5em}.bk-times{min-height:108px;align-content:start}@media (max-width:600px){.bk-tz{min-height:39px}}
+/* 2026-12-16: footer logo on one line and lined up; the chat button must not sit on top of a form on a phone;
+   no empty "Pick a day" steps when the calendar script did not load. */
+.cols .foot-brand{display:inline-flex;margin:0 0 18px;line-height:1}
+@media (max-width:900px){body:has(main .form) .opc-bot{display:none}}
+.bk:not(.bk-js) .bk-form fieldset,.bk:not(.bk-js) .bk-h .bk-n{display:none}

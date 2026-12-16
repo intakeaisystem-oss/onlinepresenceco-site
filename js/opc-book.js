@@ -14,7 +14,7 @@
   var reqInput = form.querySelector('[name="requested_time"]'), localInput = form.querySelector('[name="local_time"]');
   var zoneInput = form.querySelector('[name="timezone"]'), subjInput = form.querySelector('[name="_subject"]');
   var API = root.getAttribute("data-api"), slotInput = form.querySelector('[name="slot"]');
-  var pick = null, booked = {}, current = null;
+  var pick = null, booked = {}, refused = {}, current = null, tries = {};
 
   // One formatter per option set, reused: building one costs about 0.5 ms and the picker used to build several hundred.
   var dtfs = {};
@@ -74,7 +74,7 @@
     press(daysEl, btn);
     timesEl.innerHTML = "";
     current = { day: day, btn: btn };
-    var open = day.slots.filter(function (s) { return s.ok && !booked[s.ms]; });
+    var open = day.slots.filter(function (s) { return s.ok && !booked[s.ms] && !refused[s.ms]; });
     if (!open.length) { timesEl.innerHTML = '<p class="muted">This day is full. Pick another day.</p>'; return; }
     // Only open times are drawn. Crossed-off times read as other people's bookings, which they are not.
     open.forEach(function (s) {
@@ -96,7 +96,6 @@
     zoneInput.value = userTZ;
     chosenEl.textContent = mine + " · 15-minute call";
     errEl.hidden = true; if (root.querySelector("[data-err2]")) root.querySelector("[data-err2]").hidden = true;
-    try { sessionStorage.setItem("opc_booking", mine); } catch (e) {}
   }
 
   if (!days.length) {
@@ -144,26 +143,48 @@
     subjInput.value = "Call booked: " + reqInput.value + (name ? " - " + name : "");
     var data = {};
     new FormData(form).forEach(function (v, k) { data[k] = v; });
-    var eid = "bk-" + pick + "-" + Math.random().toString(36).slice(2, 8);   // ties this booking to the Meta events fired on the thanks page
-    data.event_id = eid;
-    try { sessionStorage.setItem("opc_eid", eid); } catch (e2) {}
+    // One pair per chosen time, kept across tries. eid is shared with Meta (it ties the booking to the events on the thanks
+    // page). key is private and goes to our worker only: it proves a second try is this visitor, not someone else.
+    // Everything about this try stays with it: the visitor may tap another time while it is sending.
+    var t = tries[pick] || (tries[pick] = { ms: pick, when: chosenEl.textContent, eid: "bk-" + pick + "-" + randomHex(8), key: randomHex(16) });
+    data.event_id = t.eid; data.retry = t.key;
     busy(true);
-    fetch(API + "/book", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) })
+    post(JSON.stringify(data), Date.now() + 45000, t);
+  });
+  function randomHex(n) {   // "" when the browser has no secure random source: then a retry is simply treated as a new visitor
+    var c = window.crypto || window.msCrypto; if (!c || !c.getRandomValues) return "";
+    return Array.prototype.map.call(c.getRandomValues(new Uint8Array(n)), function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+  }
+  function post(body, until, t) {
+    var stop = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (stop) stop.abort(); }, Math.max(1000, until - Date.now()));
+    fetch(API + "/book", { method: "POST", signal: stop ? stop.signal : undefined, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: body })
       .then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); })
       .then(function (res) {
+        clearTimeout(timer);
         if (res.j.ok) {
-          // Only a booking the worker accepted counts as a conversion on the thanks page (not a picked-but-unsent time, not the spam trap).
-          try { if (res.j.quiet) sessionStorage.removeItem("opc_booking"); else sessionStorage.setItem("opc_booked", sessionStorage.getItem("opc_booking") || String(pick)); } catch (e3) {}
+          // The thanks page shows and counts only a booking the worker accepted (not a picked-but-unsent time, not the spam trap).
+          try {
+            if (res.j.quiet) sessionStorage.removeItem("opc_booked");
+            else { sessionStorage.setItem("opc_booked", t.when); sessionStorage.setItem("opc_eid", t.eid); }
+          } catch (e3) {}
           location.href = "/local/book/thanks/" + (res.j.confirmed === false ? "?c=0" : ""); return;
         }
+        if (res.j.error === "pending") {   // our first try is still being saved: ask again until it has a real answer
+          if (Date.now() + 2500 < until) { setTimeout(function () { post(body, until, t); }, 2500); return; }
+          busy(false); say("We're still saving your booking. Press the button again in two minutes, or call or text (630) 765-0559 to check."); return;
+        }
         busy(false);
-        if (res.status === 409) { pick = null; chosenEl.textContent = ""; say("Someone just booked that time. Please pick another."); loadBooked(); daysEl.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+        if (res.j.error === "not held") { say("We have your request, but this time is not confirmed. We'll call or text you to set it, or call or text us at (630) 765-0559."); return; }
+        if (res.status === 409) { refused[t.ms] = 1;   // the list from /slots can be a minute old
+          if (pick === t.ms) { pick = null; chosenEl.textContent = ""; }
+          say("Someone just booked that time. Please pick another."); loadBooked(); daysEl.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
         if (res.status === 429) { say("Too many tries from this connection. Please call or text (630) 765-0559 and we'll book you in."); return; }
         say((WHY[res.j.error] || "That didn't go through.") + " Or call or text (630) 765-0559 and we'll book you in.");
       })
       .catch(function () {
-        busy(false);
-        say("We couldn't reach the booking system. Please call or text (630) 765-0559.");
+        clearTimeout(timer); busy(false);
+        say("We didn't get an answer. Your details are still here: press the button again, or call or text (630) 765-0559.");
       });
-  });
+  }
 })();
