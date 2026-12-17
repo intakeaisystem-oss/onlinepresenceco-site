@@ -312,7 +312,7 @@ a{color:inherit;text-decoration:none}
 .opc-bot-body .bubble.reply .bubble-content .bubble-button.bubble-pick,.opc-bot-body .bubble.reply.bubble-picked .bubble-content .bubble-button{background:var(--hivis);color:#0a0a0a}
 .opc-bot-body .bubble.history{opacity:.75}
 .opc-chat-link{text-decoration:underline;text-underline-offset:3px;font-weight:600;color:#0a0a0a}
-@media (max-width:960px){.top .brand span{display:none}.top .brand{justify-self:start}}
+@media (max-width:960px){.top .brand span{display:inline}.top .brand{justify-self:start}}
 @media (max-width:520px){.opc-bot-open span{display:none}.opc-bot-open{padding:12px}.opc-bot{right:12px;bottom:12px}}
 @media print{.opc-bot{display:none}}
 .steps small,.rgrid .yr{color:#b4321a}
@@ -373,3 +373,12 @@ a{color:inherit;text-decoration:none}
 .cols .foot-brand{display:inline-flex;margin:0 0 18px;line-height:1}
 @media (max-width:900px){body:has(main .form) .opc-bot{display:none}}
 .bk:not(.bk-js) .bk-form fieldset,.bk:not(.bk-js) .bk-h .bk-n{display:none}
+
+@media (max-width:960px){.top .brand{gap:8px}.top .brand .mark{width:28px;height:28px}}
+
+/* Readable labels on light sections and the footer wordmark. */
+.steps small,.rgrid .yr{color:#852915}
+.scard .n{color:#3158ce}
+.band.dark .scard .n{color:#a9bfff}
+.scard.cta .n{color:#3a3000}
+.foot .word{color:#666}

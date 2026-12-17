@@ -168,7 +168,11 @@
             if (res.j.quiet) sessionStorage.removeItem("opc_booked");
             else { sessionStorage.setItem("opc_booked", t.when); sessionStorage.setItem("opc_eid", t.eid); }
           } catch (e3) {}
-          location.href = "/local/book/thanks/" + (res.j.confirmed === false ? "?c=0" : ""); return;
+          var go = function () { location.href = "/local/book/thanks/" + (res.j.confirmed === false ? "?c=0" : ""); };
+          if (!res.j.quiet && typeof window.opcGoogleBooked === "function") {
+            try { if (window.opcGoogleBooked(t.eid, go)) return; } catch (e) { /* Booking still continues. */ }
+          }
+          go(); return;
         }
         if (res.j.error === "pending") {   // our first try is still being saved: ask again until it has a real answer
           if (Date.now() + 2500 < until) { setTimeout(function () { post(body, until, t); }, 2500); return; }
