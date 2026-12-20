@@ -64,6 +64,8 @@
     if (anyOpen) days.push({ ms: centralToMs(y, m, d, 12 * 60), slots: slots });
   }
 
+  // The picker validates selection in the submit handler. A hidden required field blocks that handler.
+  reqInput.required = false;
   fallback.hidden = true;
   tzEl.textContent = "Times are shown in your time zone (" + zoneName(now, userTZ) + ").";
 

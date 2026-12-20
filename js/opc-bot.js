@@ -49,7 +49,7 @@
     faq_5: faq("We're based in Crystal Lake, Illinois and work with businesses across the U.S. You deal directly with the person doing the work.")
   };
 
-  var MARK = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M51.32 28.82A20 20 0 1 1 33.74 14.08" fill="none" stroke="currentColor" stroke-width="9.5" stroke-linecap="round"/><circle cx="47.5" cy="15.5" r="7" fill="#ffc21a"/></svg>';
+  var MARK = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M51.32 28.82A20 20 0 1 1 33.74 14.08" fill="none" stroke="currentColor" stroke-width="9.5" stroke-linecap="round"/><circle cx="47.5" cy="15.5" r="7" fill="#78d5ff"/></svg>';
   var root = document.createElement("div");
   root.className = "opc-bot";
   root.innerHTML =
