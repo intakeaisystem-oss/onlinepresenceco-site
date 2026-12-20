@@ -424,3 +424,13 @@ a{color:inherit;text-decoration:none}
 .work .shot img{object-position:50% 0}
 .hero .location-line{position:relative}
 .hero .lines{opacity:.26}
+
+/* Mobile header chat keeps the reading area clear. */
+@media screen and (max-width:960px){
+ body:has(.top .burger) .opc-bot:not(.on){position:absolute;top:21px;right:calc(var(--pad) + 48px);bottom:auto;z-index:21}
+ body:has(.top .burger) .opc-bot-open{height:42px;padding:0 12px;border:1px solid #78d5ff80;color:#96dfff;background:#08131e;box-shadow:none}
+ body:has(.top .burger) .opc-bot-open::after{content:"Chat"}
+ body:has(.top .burger) .opc-bot-open :is(svg,span){display:none}
+ body:has(.mnav.on) .opc-bot:not(.on){visibility:hidden}
+}
+@media screen and (max-width:340px){.top .brand{font-size:13px;gap:5px}.top .brand .mark{width:23px}.opc-bot:not(.on) .opc-bot-open{padding:0 7px}}
