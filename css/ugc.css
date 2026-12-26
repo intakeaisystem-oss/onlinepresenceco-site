@@ -133,3 +133,40 @@ html:not(.js) :is(.move,.shot button,.burger){display:none}
 @media(min-width:901px){.one>.film{max-width:420px}}
 @media(min-width:901px){.one .cols2{grid-template-rows:1fr 1fr;align-content:stretch;margin-bottom:60px}}
 @media(max-width:900px){.reel.wide3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px;overflow:visible;margin-left:0;margin-right:0;padding:0}.wide3>:not(.film){grid-column:1/-1}.reel.wide3 .film{width:auto;max-width:none}.reel.one .film{grid-column:1/-1;max-width:360px;width:72vw}}
+
+/* how a job goes, step by step: a numbered list, or one shape for each step when the points can be drawn */
+.flow .stage canvas,.flow .bar{display:none}.flow .src{position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none;left:0;bottom:0}
+.flow.live{height:calc(100vh + 400vh);height:calc(100svh + 400vh);margin-top:clamp(20px,3vw,48px)}
+.live .stage{position:sticky;top:0;height:100vh;height:100svh;min-height:480px;overflow:hidden}.live .stage canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.live .wrap{position:relative;height:100%;pointer-events:none}
+.live .num{display:block;margin:0}.live .num li{position:absolute;left:var(--pad);top:50%;width:min(41%,640px);border:0;padding:0;opacity:0;transform:translateY(calc(-50% + 18px));transition:opacity .28s ease,transform .5s cubic-bezier(.23,1,.32,1)}
+.live .num li.on{opacity:1;transform:translateY(-50%);transition-delay:.16s}
+.live .num h3{font-size:clamp(40px,5.2vw,92px);line-height:.98;letter-spacing:-.045em;text-wrap:balance}.live .num p{font-size:clamp(18px,1.45vw,22px);line-height:1.42;margin-top:22px;max-width:24em;text-shadow:0 0 14px #000,0 0 14px #000}.live .num li::before{font-size:17px;font-weight:700;margin-bottom:18px}
+.live .bar{display:block;position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(24px,5vh,52px);height:2px;background:#3a3a3a}.bar i{display:block;height:100%;background:var(--rb);transform-origin:0 0;transform:scaleX(0)}
+
+/* the same take before and after */
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:clamp(40px,4.4vw,64px);align-items:start}
+.pair{--at:50%;touch-action:pan-y}.js .pair .shot video{position:absolute;opacity:0;pointer-events:none}.pair canvas{width:100%;height:100%;cursor:ew-resize;touch-action:pan-y}html:not(.js) .pair canvas,html:not(.js) .pair :is(.grip,.tag,input){display:none}html:not(.js) .pair .shot{aspect-ratio:9/8}
+.pair .shot button{inset:auto auto 0 0;width:88px;height:88px;touch-action:manipulation}
+.grip{position:absolute;top:0;bottom:0;left:var(--at);width:44px;margin-left:-22px;cursor:ew-resize;touch-action:pan-y}.grip::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:#fff}.grip::after{content:"";position:absolute;left:0;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M17 15l-7 7 7 7M27 15l7 7-7 7' fill='none' stroke='%23000' stroke-width='2.5'/%3E%3C/svg%3E")}
+.pair input{position:absolute;left:0;right:0;bottom:0;width:100%;height:44px;margin:0;opacity:0;pointer-events:none}.pair input:focus-visible+.grip::after{outline:3px solid #4b9dff;outline-offset:3px}
+.tag{position:absolute;top:14px;font-size:15px;font-weight:700;padding:3px 9px;background:#000;color:#fff;pointer-events:none}.tag:first-of-type{left:14px}.tag:last-of-type{right:14px}
+.words{grid-column:span 2;border-top:1px solid #fff;padding-top:16px}.words blockquote{margin:0;font-size:clamp(26px,3.05vw,54px);line-height:1.08;font-weight:700;letter-spacing:-.04em;text-wrap:pretty}.words del{color:#8a8a8a;text-decoration-thickness:.07em}.words .now{background:var(--rb);background-size:100vw 100%;background-attachment:fixed;-webkit-background-clip:text;background-clip:text;color:transparent}
+.words .lede{margin-top:clamp(24px,2.6vw,40px);max-width:27em}
+
+/* points behind the last section; they spell what is typed */
+.end{position:relative}.end>canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(transparent,#000 22%,#000 82%,transparent);mask:linear-gradient(transparent,#000 22%,#000 82%,transparent)}.end>.wrap{position:relative}.end.lost>canvas,.flow.lost canvas{visibility:hidden}
+.end h2{transition:opacity .35s ease}.end.typed:not(.lost) h2{opacity:0}
+
+/* pages fade into each other */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-group(root){animation-duration:.28s}}
+
+@media(max-width:900px){
+ .flow.live{height:calc(100svh + 340vh)}.live .num li{width:auto;right:var(--pad);top:auto;bottom:clamp(64px,11svh,96px);transform:translateY(14px)}.live .num li.on{transform:none}.live .num h3{font-size:min(11.4vw,60px)}.live .num p{font-size:17px;margin-top:12px;min-height:7.1em}.live .num li::before{margin-bottom:8px;font-size:15px}
+ .cmp{grid-template-columns:minmax(0,1fr);gap:34px}.pair{width:78vw;max-width:380px}.words{grid-column:auto}
+}
+@media(max-height:560px) and (min-width:600px){.live .stage{min-height:300px}.live .num h3{font-size:34px}.live .num li{top:50%;bottom:auto;right:auto;width:44%;transform:translateY(-50%)}.live .num li.on{transform:translateY(-50%)}.live .num p{font-size:16px;margin-top:10px;min-height:0}}
+.live .stop{right:var(--pad);bottom:clamp(26px,5vh,54px);pointer-events:auto}.flow:not(.live) .stop{display:none}
+.end .stop{bottom:-52px}
+.tag{transition:opacity .15s ease}.lo .tag:first-of-type,.hi .tag:last-of-type{opacity:0}.grip::before{box-shadow:0 0 0 1px rgba(0,0,0,.45)}.grip::after{box-shadow:0 0 0 1.5px rgba(0,0,0,.45)}
+@media(min-width:600px) and (max-width:900px){.reel:not(.wide3) .film{width:42vw}}

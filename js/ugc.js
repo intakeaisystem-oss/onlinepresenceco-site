@@ -45,6 +45,36 @@ players.forEach(box => {
   new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); }).observe(box);
 });
 
+// Pause: stops everything that moves by itself, on the whole page.
+$$('[data-stop]').forEach((b, _, all) => b.onclick = () => { const on = b.textContent === 'Pause'; all.forEach(x => x.textContent = on ? 'Play' : 'Pause'); dispatchEvent(new CustomEvent('hold', { detail: on })); });
+
+// Before and after: one file holds both pictures side by side, so they stay in step. The line between them can be dragged.
+$$('[data-pair]').forEach(box => {
+  const v = $('video', box), cv = $('canvas', box), x = cv.getContext('2d'), range = $('input', box), words = $$('[data-at]', box.closest('.wrap')); let at = .5, raf = 0, touched = false, img = null;
+  const draw = () => {
+    raf = 0; const src = v.readyState >= 2 && (v.currentTime > 0 || !img) ? v : img; if (!src) return;
+    const w = cv.width, h = cv.height, s = (src.videoWidth || src.naturalWidth) / 2, y = src.videoHeight || src.naturalHeight, k = Math.round(at * w);
+    x.drawImage(src, s, 0, s, y, 0, 0, w, h); if (k > 0) x.drawImage(src, 0, 0, s * k / w, y, 0, 0, k, h);
+    box.style.setProperty('--at', at * 100 + '%'); const t = v.currentTime; words.forEach(n => n.classList.toggle('now', !v.paused && t >= +n.dataset.at && t < +n.dataset.to));
+    if (!v.paused) wake();
+  };
+  const wake = () => { if (!raf) raf = requestAnimationFrame(draw); };
+  const set = n => { at = Math.max(0, Math.min(1, n)); range.value = Math.round(at * 100); box.classList.toggle('lo', at < .37); box.classList.toggle('hi', at > .61); range.setAttribute('aria-valuetext', `${Math.round(at * 100)}% phone take, ${100 - Math.round(at * 100)}% finished ad`); wake(); };
+  const move = e => { touched = true; const r = cv.getBoundingClientRect(); set((e.clientX - r.left) / r.width); };
+  const grip = $('.grip', box); for (const n of [cv, grip]) { 
+    /* a finger may only be scrolling the page: wait until it goes sideways, or lifts without moving */
+    let from = null, drag = false;
+    n.addEventListener('pointerdown', e => { from = e; drag = e.pointerType !== 'touch'; n.setPointerCapture(e.pointerId); if (drag) move(e); });
+    n.addEventListener('pointermove', e => { if (!from) return; const x = Math.abs(e.clientX - from.clientX); if (!drag && x > 6 && x > Math.abs(e.clientY - from.clientY)) drag = true; if (drag) move(e); });
+    n.addEventListener('pointerup', e => { if (from && !drag) move(e); from = null; }); n.addEventListener('pointercancel', () => { from = null; });
+  }
+  range.addEventListener('input', () => { touched = true; set(range.value / 100); });
+  ['play', 'pause', 'seeked', 'loadeddata'].forEach(e => v.addEventListener(e, wake));
+  new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); img = new Image(); img.onload = wake; img.src = v.dataset.poster; }, { rootMargin: '900px' }).observe(box);
+  /* it moves once by itself, to show that it can */
+  if (!calm) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); const t0 = performance.now(), run = n => { const t = (n - t0) / 2400; if (touched || t > 1) return touched || set(.5); set(.5 + Math.sin(t * Math.PI * 2) * .3 * (1 - t * .3)); requestAnimationFrame(run); }; requestAnimationFrame(run); }, { threshold: .6 }).observe(box);
+});
+
 // Cards: the buttons move one card at a time and switch off at each end.
 $$('[data-cards]').forEach(list => {
   const back = $('[data-back]'), next = $('[data-next]'), step = () => list.children[1].offsetLeft - list.children[0].offsetLeft;

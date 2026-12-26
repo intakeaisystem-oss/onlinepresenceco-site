@@ -11,7 +11,7 @@ cv.addEventListener('webglcontextlost', () => { picture(); v.pause(); });
 const VS = `
 precision highp float;
 attribute vec2 uv; attribute vec4 r;
-uniform sampler2D tex; uniform float time, form, burst, dpr, scale, asp; uniform vec2 rot, at, mouse; uniform vec4 say;
+uniform sampler2D tex; uniform float time, form, burst, dpr, scale, asp, push; uniform vec2 rot, at, mouse; uniform vec4 say;
 varying vec3 col; varying float al;
 vec3 ramp(float h){
   h = fract(h) * 7.; float i = floor(h), f = smoothstep(0., 1., h - i);
@@ -42,7 +42,7 @@ void main(){
   p.xz = mat2(cy, -sy, sy, cy) * p.xz; p.yz = mat2(cx, -sx, sx, cx) * p.yz;
   float w = 3.4 / (3.4 - p.z);
   vec2 xy = p.xy * w * scale; xy.x /= asp; xy += at;
-  vec2 m = (xy - mouse) * vec2(asp, 1.); float md = length(m); xy += normalize(m + 1e-4) / vec2(asp, 1.) * .09 * smoothstep(.26, 0., md);
+  vec2 m = (xy - mouse) * vec2(asp, 1.); float md = length(m); xy += normalize(m + 1e-4) / vec2(asp, 1.) * .09 * push * smoothstep(.26, 0., md);
   gl_Position = vec4(xy, 0., 1.);
   float h = p.x * .95 - p.y * .42 + p.z * .2 + time * .012 + .12;
   col = ramp(h); col = mix(col, vec3(1.), stay * smoothstep(.62, 1.05, lum) * .62);
@@ -56,7 +56,7 @@ const FS = `precision mediump float; varying vec3 col; varying float al;
 void main(){ float d = length(gl_PointCoord - .5); gl_FragColor = vec4(col * al * smoothstep(.5, .22, d), 1.); }`;
 const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
 const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return picture(); gl.useProgram(pr);
-const U = {}; for (const n of ['time', 'form', 'burst', 'dpr', 'scale', 'asp', 'rot', 'at', 'mouse', 'say']) U[n] = gl.getUniformLocation(pr, n);
+const U = {}; for (const n of ['time', 'form', 'burst', 'dpr', 'scale', 'asp', 'rot', 'at', 'mouse', 'say', 'push']) U[n] = gl.getUniformLocation(pr, n);
 const small = innerWidth < 760, N = small ? 70000 : 160000, A = new Float32Array(N * 6);
 let seed = 7; const R = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 /* evenly spread, closer together around the head, so the face stays clean */
@@ -78,29 +78,33 @@ let ready = false, t0 = 0, last = 0, seen = -1, form = 0, burst = 0, vis = true,
 const still = new Image(); still.onload = () => { if (!ready) { put(still); ready = true; wake(); } }; still.onerror = picture; still.src = box.dataset.still;
 const v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.className = 'src'; v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; box.append(v); /* Safari only plays videos that are on the page */
 if (!calm) { v.src = box.dataset.face; const E = ['click', 'touchend', 'keydown'], go = () => { if (!paused) v.play().then(() => E.forEach(e => removeEventListener(e, go)), () => {}); }; E.forEach(e => addEventListener(e, go)); go(); }
-let say = [9, 9, 1, 1]; const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); w = box.clientWidth; h = box.clientHeight; { const b = box.getBoundingClientRect(), s = box.querySelector('.say'); if (s) { const r = s.getBoundingClientRect(); say = [(r.left + r.width / 2 - b.left) / w * 2 - 1, 1 - (r.top + r.height / 2 - b.top) / h * 2, r.width / w * 1.05, r.height / h * 1.25]; } } cv.width = w * dpr; cv.height = h * dpr; gl.viewport(0, 0, cv.width, cv.height); wake(); };
-let raf = 0; const wake = () => { if (!raf && vis && !paused && !dead) raf = requestAnimationFrame(draw); };
+let push = 0, moved = -9e9, say = [9, 9, 1, 1]; const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); w = box.clientWidth; h = box.clientHeight; { const b = box.getBoundingClientRect(), s = box.querySelector('.say'); if (s) { const r = s.getBoundingClientRect(); say = [(r.left + r.width / 2 - b.left) / w * 2 - 1, 1 - (r.top + r.height / 2 - b.top) / h * 2, r.width / w * 1.05, r.height / h * 1.25]; } } const W = Math.round(w * dpr), H = Math.round(h * dpr); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; gl.viewport(0, 0, W, H); } once(); };
+let raf = 0; const once = () => { if (!raf && !dead) raf = requestAnimationFrame(draw); }, wake = () => { if (vis && !paused) once(); }; /* a new size clears the picture, so it is drawn once more even when paused */
 function draw(now) {
   raf = 0; if (!ready) return; if (!t0) t0 = last = now;
   const dt = Math.min(.05, (now - last) / 1000), t = (now - t0) / 1000; { const gap = now - last; slow = gap > 42 && gap < 250 ? slow + 1 : Math.max(0, slow - .5); } last = now; if (slow > 24 && count > floor) { count = Math.max(floor, count * .6 | 0); slow = 0; }
   if (v.readyState >= 2 && v.currentTime !== seen) { if (seen > 0 && Math.abs(v.currentTime - seen) > 1) burst = 1; seen = v.currentTime; put(v); }
   const gone = Math.max(0, Math.min(1, scrollY / (h * .9)));
   const goal = 'loose' in box.dataset ? 0 : calm ? 1 : Math.min(1, Math.max(0, (t - .5) / 2.6)) * (1 - gone * 1.1);
-  form = calm ? goal : form + (goal - form) * Math.min(1, dt * 6); burst *= Math.exp(-dt * 3);
+  form = calm ? goal : form + (goal - form) * Math.min(1, dt * (boom > .05 ? 1.6 : 6)); boom *= Math.exp(-dt * 1.2); burst *= Math.exp(-dt * 3);
   rx += (tx - rx) * Math.min(1, dt * 3); ry += (ty - ry) * Math.min(1, dt * 3);
   const wide = w > 900, tm = calm ? 0 : t;
   gl.uniform1f(U.time, tm); gl.uniform1f(U.form, Math.max(0, form)); gl.uniform1f(U.burst, burst); gl.uniform1f(U.dpr, dpr * Math.max(small ? 1.28 : 1.06, h / 850) * Math.min(1, h / 560) * Math.sqrt(N / count));
   { const c = v.currentTime || 0, k = HEAD.find(a => c < a[0]); hx += (k[1] - hx) * Math.min(1, burst > .9 ? 1 : dt * 4); }
   const zoom = wide ? 1.42 : Math.min(1.2, w / h * 2.0), off = (hx - .5) * 1.125 * zoom / (w / h); gl.uniform1f(U.asp, w / h);
   gl.uniform1f(U.scale, zoom); gl.uniform4f(U.say, ...say); gl.uniform2f(U.rot, rx + Math.sin(tm * .35) * (wide ? .30 : .14) - (wide ? .12 : 0), ry + Math.sin(tm * .27) * .05);
-  gl.uniform2f(U.at, wide ? .34 - off * .5 : -off, wide ? .22 : .44); gl.uniform2f(U.mouse, mx, my);
+  gl.uniform2f(U.at, wide ? .34 - off * .5 : -off, wide ? .22 : .44); gl.uniform2f(U.mouse, mx, my); push += ((now - moved < 500 && boom < .1 ? 1 : 0) - push) * Math.min(1, dt * 5); gl.uniform1f(U.push, push);
   gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, count);
   if (form > .7 || 'loose' in box.dataset) done();
   if (!calm) wake();
 }
-box.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const b = box.getBoundingClientRect(); mx = (e.clientX - b.left) / w * 2 - 1; my = 1 - (e.clientY - b.top) / h * 2; tx = mx * .35; ty = -my * .12; });
+box.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const b = box.getBoundingClientRect(); mx = (e.clientX - b.left) / w * 2 - 1; my = 1 - (e.clientY - b.top) / h * 2; moved = performance.now(); tx = mx * .35; ty = -my * .12; });
+/* a tap throws the points apart, and they find their way back */
+let boom = 0; cv.addEventListener('click', () => { if (!calm && !('loose' in box.dataset)) { boom = 1; form = Math.min(form, .12); wake(); } });
 box.addEventListener('pointerleave', () => { mx = my = 9; tx = ty = 0; });
-new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) { last = performance.now(); if (!calm && !paused) v.play().catch(() => {}); wake(); } else v.pause(); }).observe(box);
-const b = box.querySelector('[data-stop]'); if (b && !calm) { b.hidden = false; b.onclick = () => { paused = !paused; b.textContent = paused ? 'Play' : 'Pause'; if (paused) v.pause(); else { last = performance.now(); v.play().catch(() => {}); wake(); } }; }
+new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) { last = performance.now(); if (!calm && !paused) v.play().catch(() => {}); once(); } else v.pause(); }).observe(box);
+const b = box.querySelector('[data-stop]'); if (b && !calm) b.hidden = false;
+/* one Pause for the whole page: cloud.js listens too */
+addEventListener('hold', e => { paused = e.detail; if (paused) v.pause(); else if (vis && !calm) { last = performance.now(); v.play().catch(() => {}); wake(); } });
 addEventListener('resize', size); document.fonts.ready.then(size); size();
 })();
