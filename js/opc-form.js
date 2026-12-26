@@ -17,8 +17,8 @@
     why.textContent = WHY[code] || "That did not go through.";
     err.classList.add("on");
     var f = code === "bad phone" && form.querySelector("[name=whatsapp]");
-    if (f) { f.setAttribute("aria-invalid", "true"); f.focus({ preventScroll: true }); } else { err.tabIndex = -1; err.focus({ preventScroll: true }); }
-     err.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (f) { f.setAttribute("aria-invalid", "true"); err.classList.remove("on"); var n = document.getElementById("ph"); n.dataset.was = n.dataset.was || n.textContent; n.textContent = "That number didn’t work. Please check it."; n.className = "bad"; f.focus({ preventScroll: true }); f.scrollIntoView({ behavior: "smooth", block: "center" }); return; } else { err.tabIndex = -1; err.focus({ preventScroll: true }); }
+    err.scrollIntoView({ behavior: "smooth", block: "center" });
   }
   window.addEventListener("pageshow", function (e) { if (e.persisted) busy(false); });
   form.addEventListener("submit", function (e) {
@@ -26,7 +26,7 @@
     if (sending) return;
     var data = {}, stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 45000);
     new FormData(form).forEach(function (v, k) { data[k] = k in data ? [].concat(data[k], v) : v; });
-    err.classList.remove("on"); form.querySelectorAll("[aria-invalid]").forEach(function (n) { n.removeAttribute("aria-invalid"); }); busy(true);
+    err.classList.remove("on"); var n = document.getElementById("ph"); if (n && n.dataset.was) { n.textContent = n.dataset.was; n.className = ""; } form.querySelectorAll("[aria-invalid]").forEach(function (n) { n.removeAttribute("aria-invalid"); }); busy(true);
     fetch(form.action, { method: "POST", signal: stop.signal, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
