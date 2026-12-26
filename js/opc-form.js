@@ -21,7 +21,7 @@
     e.preventDefault();
     if (sending) return;
     var data = {}, stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 45000);
-    new FormData(form).forEach(function (v, k) { data[k] = v; });
+    new FormData(form).forEach(function (v, k) { data[k] = k in data ? [].concat(data[k], v) : v; });
     err.classList.remove("on"); busy(true);
     fetch(form.action, { method: "POST", signal: stop.signal, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) })
       .then(function (r) { return r.json(); })
