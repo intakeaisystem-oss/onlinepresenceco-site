@@ -8,7 +8,7 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 const VS = `
 precision highp float;
 attribute vec2 uv; attribute vec4 r, a, b;
-uniform sampler2D tex; uniform float time, form, k, pa, pb, dpr, scale, asp, dim, push; uniform vec2 rot, at, mouse;
+uniform sampler2D tex; uniform float time, form, k, pa, pb, dpr, scale, asp, dim, push, hs; uniform vec2 rot, at, mouse;
 varying vec3 col; varying float al;
 vec3 ramp(float h){
   h = fract(h) * 7.; float i = floor(h), f = smoothstep(0., 1., h - i);
@@ -47,7 +47,7 @@ void main(){
   float w = 3.4 / (3.4 - p.z); vec2 xy = p.xy * w * scale; xy.x /= asp; xy += at;
   vec2 g = (xy - mouse) * vec2(asp, 1.); xy += normalize(g + 1e-4) / vec2(asp, 1.) * .08 * push * smoothstep(.24, 0., length(g));
   gl_Position = vec4(xy, 0., 1.);
-  float lum = mix(la, lb, m); col = ramp(p.x * .62 - p.y * .30 + p.z * .2 + time * .012 + .12);
+  float lum = mix(la, lb, m); col = ramp(p.x * hs - p.y * .30 + p.z * .2 + time * .012 + .12);
   col = mix(col, vec3(1.), stay * smoothstep(.75, 1.2, lum) * .5);
   al = mix((.35 + .65 * r.y) * .5 * dim * (1. - .72 * f * mix(pa, pb, m)), lum, stay);
   gl_PointSize = dpr * w * mix(1.1 + r.z * r.z * 2.2, 1.35 + step(.99, r.z), stay);
@@ -103,7 +103,7 @@ function cloud(box, cv, N) {
   const gl = cv.getContext('webgl', { alpha: false, antialias: false }); if (!gl || !gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS)) return null;
   const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
   const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null; gl.useProgram(pr);
-  const U = {}; for (const n of ['time', 'form', 'k', 'pa', 'pb', 'dpr', 'scale', 'asp', 'dim', 'push', 'rot', 'at', 'mouse']) U[n] = gl.getUniformLocation(pr, n);
+  const U = {}; for (const n of ['time', 'form', 'k', 'pa', 'pb', 'dpr', 'scale', 'asp', 'dim', 'push', 'hs', 'rot', 'at', 'mouse']) U[n] = gl.getUniformLocation(pr, n);
   const A = new Float32Array(N * 6), R = Math.random; for (let i = 0; i < N; i++) A.set([(.5 + i * .7548776662466927) % 1, .27 + .75 * ((.5 + i * .5698402909980532) % 1), R(), R(), R(), R()], i * 6);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, A, gl.STATIC_DRAW);
   for (const [n, s, o] of [['uv', 2, 0], ['r', 4, 8]]) { const l = gl.getAttribLocation(pr, n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, s, gl.FLOAT, false, 24, o); }
@@ -113,7 +113,7 @@ function cloud(box, cv, N) {
   for (const [q, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, q, v);
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(0, 0, 0, 1);
   const none = buffer(new Float32Array(N * 4));
-  const c = { gl, N, buffer, form: 0, want: 0, dim: 1, scale: 1, at: [0, 0], sway: 1, tick: null, from: none, to: none, next: null, k: 1, vis: false,
+  const c = { gl, N, buffer, form: 0, want: 0, dim: 1, fat: 1, hs: .62, scale: 1, at: [0, 0], sway: 1, tick: null, from: none, to: none, next: null, k: 1, vis: false,
     put: s => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, s),
     drop(s) { if (s && s.temp) { gl.deleteBuffer(s.b); s.temp = 0; } },
     show(s) { if (c.next ? s !== c.next : s !== c.to) { c.drop(c.next); c.next = s; } } };
@@ -127,14 +127,14 @@ function cloud(box, cv, N) {
     if (c.k >= 1 && c.next) { c.drop(c.from); c.from = c.to; c.to = c.next; c.next = null; c.k = 0; }
     c.form += (c.want - c.form) * Math.min(1, dt * 3.2); rx += (tx - rx) * Math.min(1, dt * 3); ry += (ty - ry) * Math.min(1, dt * 3);
     for (const [l, s] of [[la, c.from], [lb, c.to]]) { gl.bindBuffer(gl.ARRAY_BUFFER, s.b || none.b); gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 0, 0); }
-    gl.uniform1f(U.time, t); gl.uniform1f(U.form, c.form); gl.uniform1f(U.k, c.k); gl.uniform1f(U.pa, c.from.person); gl.uniform1f(U.pb, c.to.person); gl.uniform1f(U.dim, c.dim);
-    gl.uniform1f(U.dpr, dpr * Math.max(w < 760 ? 1.05 : 1, h / 950) * Math.sqrt(N / count)); gl.uniform1f(U.asp, w / h); gl.uniform1f(U.scale, c.scale); gl.uniform2f(U.at, ...c.at); gl.uniform2f(U.mouse, mx, my); push += ((now - moved < 500 ? 1 : 0) - push) * Math.min(1, dt * 5); gl.uniform1f(U.push, push);
+    gl.uniform1f(U.time, t); gl.uniform1f(U.form, c.form); gl.uniform1f(U.k, c.k); gl.uniform1f(U.pa, c.from.person); gl.uniform1f(U.pb, c.to.person); gl.uniform1f(U.dim, c.dim); gl.uniform1f(U.hs, c.hs);
+    gl.uniform1f(U.dpr, dpr * c.fat * Math.max(w < 760 ? 1.05 : 1, h / 950) * Math.sqrt(N / count)); gl.uniform1f(U.asp, w / h); gl.uniform1f(U.scale, c.scale); gl.uniform2f(U.at, ...c.at); gl.uniform2f(U.mouse, mx, my); push += ((now - moved < 500 ? 1 : 0) - push) * Math.min(1, dt * 5); gl.uniform1f(U.push, push);
     gl.uniform2f(U.rot, rx + (Math.sin(t * .45) * .24 - .10) * c.sway, ry + Math.sin(t * .31) * .07 * c.sway);
     gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, count); wake();
   }
   box.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const b = cv.getBoundingClientRect(); mx = (e.clientX - b.left) / w * 2 - 1; my = 1 - (e.clientY - b.top) / h * 2; moved = performance.now(); tx = mx * .3 * c.sway; ty = -my * .12 * c.sway; });
   box.addEventListener('pointerleave', () => { mx = my = 9; tx = ty = 0; });
-  cv.addEventListener('webglcontextlost', () => { c.vis = false; box.classList.add('lost'); });
+  cv.addEventListener('webglcontextlost', () => { c.vis = false; box.classList.add('lost'); if (box.parentNode.dataset && 'mind' in box.parentNode.dataset) box.parentNode.classList.add('lost'); });
   new IntersectionObserver(([e]) => { c.vis = e.isIntersecting; if (c.vis) { last = performance.now(); wake(); } if (c.seen) c.seen(c.vis); }, { rootMargin: '80px' }).observe(box);
   let was = 0; addEventListener('resize', () => { if (innerWidth !== was || innerWidth > 900) { was = innerWidth; c.size(); } });
   return c;
@@ -168,6 +168,26 @@ $$('[data-flow]').forEach(sec => {
   c.seen = on => { if (filming) on && !hold ? v.play().catch(() => {}) : v.pause(); };
   document.fonts.load('700 40px Heros').catch(() => {}).then(() => { c.size(); go(); addEventListener('scroll', go, { passive: true }); addEventListener('resize', go);
     const rest = steps.map(s => s.dataset.shape).filter(n => n !== 'film'), idle = window.requestIdleCallback || (f => setTimeout(f, 120)), more = () => { const n = rest.shift(); if (n) { shape(n); idle(more); } }; idle(more); });
+});
+
+/* A name in big solid letters. The points fly in when it is on the screen; a tap throws them apart. */
+$$('[data-mind]').forEach(sec => {
+  const stage = $('.stage', sec), cv = document.createElement('canvas'), h2 = $('h2', stage); cv.setAttribute('aria-hidden', 'true'); stage.prepend(cv);
+  const c = cloud(stage, cv, small ? 26000 : 130000); if (!c) return cv.remove();
+  c.sway = .5; c.dim = .8; let key = '';
+  c.place = (w, h) => {
+    const b = stage.getBoundingClientRect(), r = h2.getBoundingClientRect(), wide = r.width / r.height * 1.06; if (!r.height) return;
+    c.scale = r.height / h; c.at = [((r.left + r.width / 2 - b.left) / w) * 2 - 1, 1 - (r.top + r.height / 2 - b.top) / h * 2];
+    c.hs = .42 / wide;
+    /* the same light on every screen: points grow with the letters */
+    c.fat = Math.min(2.2, Math.max(.8, Math.sqrt(r.width * r.height * .5 / c.N) / Math.max(w < 760 ? 1.05 : 1, h / 950)));
+    const k = wide.toFixed(2); if (k === key) return; key = k;
+    const n = 420 * parseFloat(getComputedStyle(h2).fontSize) / r.height, word = (x, W, H) => { face(x, n); try { x.letterSpacing = -n * .045 + 'px'; } catch (e) {} x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(h2.textContent, W / 2 - n * .02, H * .52); };
+    c.show(Object.assign(c.buffer(sample(c.N, [[.10, word], [-.02, (x, W, H) => { grey(x, 90); word(x, W, H); }], [-.14, (x, W, H) => { grey(x, 60); word(x, W, H); }]], wide, 420)), { temp: 1 }));
+  };
+  const go = () => { const r = stage.getBoundingClientRect(); c.want = r.top < innerHeight * .55 && r.bottom > innerHeight * .3 ? 1 : 0; };
+  cv.addEventListener('click', () => { c.form = 0; });
+  document.fonts.load('700 40px Heros').catch(() => {}).then(() => { sec.classList.add('live'); c.size(); go(); addEventListener('scroll', go, { passive: true }); $('[data-stop]', sec).hidden = false; });
 });
 
 /* The last section: loose points, until something is typed. */

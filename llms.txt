@@ -3,6 +3,7 @@
 > Online Presence Co. is a UGC agency based in Crystal Lake, Illinois. It writes, films and edits short video ads with a real person talking to camera, and can run the ads on Facebook, Instagram and TikTok. Send a website and it writes the ad's opening line free. It works with businesses across the United States.
 
 - Prices: every job is a custom written quote. The ad budget is paid by the client directly to the platform.
+- INVISA X is the agency's own AI system. It helps with research, opening lines, scripts and running each job.
 - The presenter is a real person, not AI. We don't make fake reviews.
 - If a video doesn't match the script the client approved, we film it again at no charge.
 - Phone and text: +1 (630) 765-0559. Email: info@onlinepresenceco.com.
@@ -10,6 +11,6 @@
 ## Pages
 - [Services](https://onlinepresenceco.com/services/)
 - [How it works](https://onlinepresenceco.com/how-it-works/)
-- [Samples](https://onlinepresenceco.com/samples/)
+- [Sample ad](https://onlinepresenceco.com/samples/)
 - [FAQ](https://onlinepresenceco.com/faq/)
 - [Get a quote](https://onlinepresenceco.com/quote/)

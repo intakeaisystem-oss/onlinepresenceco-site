@@ -169,4 +169,25 @@ html:not(.js) :is(.move,.shot button,.burger){display:none}
 .live .stop{right:var(--pad);bottom:clamp(26px,5vh,54px);pointer-events:auto}.flow:not(.live) .stop{display:none}
 .end .stop{bottom:-52px}
 .tag{transition:opacity .15s ease}.lo .tag:first-of-type,.hi .tag:last-of-type{opacity:0}.grip::before{box-shadow:0 0 0 1px rgba(0,0,0,.45)}.grip::after{box-shadow:0 0 0 1.5px rgba(0,0,0,.45)}
-@media(min-width:600px) and (max-width:900px){.reel:not(.wide3) .film{width:42vw}}
+
+/* the one ad, what it took, and our own AI */
+.ad{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:0 clamp(28px,5vw,96px);align-items:center}
+.took .btn{margin-top:36px}.took h2{font-size:clamp(44px,6.1vw,112px);line-height:.98;max-width:8.6em;text-wrap:balance}
+@media(max-width:900px){.ad{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.ad .film{width:100%;max-width:420px;margin-top:38px}.took{display:contents}.took .btn{margin-top:36px}.took h2{order:-2}.took .lede{order:-1}.took .btn{margin-top:32px;justify-self:start}}
+
+/* the pitch: one huge word a row; it lights up as it passes the middle of the screen */
+.big{margin-top:clamp(48px,6vw,100px);list-style:none;padding:0}.big li{border-top:1px solid #fff;padding:clamp(18px,2vw,32px) 0 clamp(40px,5vw,84px);display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px 22px;align-items:end}
+.big h3{font-size:clamp(60px,10.4vw,190px);line-height:.95;letter-spacing:-.055em;margin-left:-.05em;padding-bottom:.08em}.big p{font-size:clamp(19px,1.55vw,24px);line-height:1.4;max-width:26em;text-wrap:pretty;padding-bottom:.5em}
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.big h3{background:linear-gradient(90deg,#fff 0 33.3%,#ff5a4d,#ff9e29,#ffe04d,#6beb5c,#24e6cc,#4299ff,#b875ff,#fff 66.6% 100%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lit linear both;animation-timeline:view()}@keyframes lit{12%{background-position:100% 0}88%{background-position:0 0}}}}
+
+/* our own AI, spelled in points */
+.mind{position:relative;padding-top:clamp(60px,8vw,120px)}.mind .stage{position:relative;height:88vh;height:88svh;min-height:420px;display:grid;place-items:center;overflow:hidden}.mind canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
+.mind h2{position:relative;font-size:clamp(66px,19.6vw,400px);line-height:1.1;letter-spacing:-.045em;white-space:nowrap;pointer-events:none}.mind.live:not(.lost) h2{background:none;color:transparent}.mind.lost canvas{visibility:hidden}
+.huge{font-size:clamp(44px,7vw,128px);font-weight:700;line-height:.98;letter-spacing:-.05em;max-width:10em;text-wrap:balance}.huge.last{margin-top:clamp(72px,9vw,150px)}.mind .lede{margin-top:clamp(24px,2.6vw,40px)}
+
+/* the person on camera */
+.strip{list-style:none;margin:clamp(40px,4.4vw,64px) 0 0;padding:0 var(--pad);display:flex;gap:clamp(8px,1vw,16px);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--pad);scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
+.strip li{flex:1 0 clamp(210px,18vw,360px);scroll-snap-align:start}.strip img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 72%}.star h2{max-width:11em}
+@media(max-width:900px){.big li{grid-template-columns:minmax(0,1fr)}.big h3{font-size:min(17.4vw,120px)}.mind .stage{height:62vh;height:62svh}.strip li{flex-basis:62vw}}
+
+.huge.last+.btn,.star .btn{margin-top:36px}
