@@ -5,7 +5,7 @@
   if (!form || !err || !window.fetch || !window.AbortController) return;
   var btn = form.querySelector('button[type="submit"]'), why = err.querySelector("[data-why]"), label = "", sending = false;
   var WHY = { "bad phone": "Please check your phone number.", "missing details": "Please fill in your name, phone and email.",
-    "no consent": "Please tick the box so we can contact you.", "too many tries": "Too many tries from this connection.", "no answer": "We didn't get an answer, so we can't be sure it arrived." };
+    "no consent": "Please check the box so we can contact you.", "too many tries": "Too many tries from this connection.", "no answer": "We didn't get an answer, so we can't be sure it arrived." };
   function busy(on) {
     if (on) label = btn.innerHTML;
     sending = on; btn.disabled = on; btn.innerHTML = on ? "Sending\u2026" : label || btn.innerHTML;

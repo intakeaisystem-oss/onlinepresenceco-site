@@ -124,7 +124,7 @@
     else { sendBtn.disabled = false; sendBtn.removeAttribute("aria-busy"); if (sendBtn.getAttribute("data-label")) sendBtn.innerHTML = sendBtn.getAttribute("data-label"); }
   }
   var WHY = { "bad phone": "Please check your phone number.", "bad email": "Please check your email address.",
-    "missing details": "Please fill in your name, business, phone and email.", "no consent": "Please tick the box so we can contact you about the call.",
+    "missing details": "Please fill in your name, business, phone and email.", "no consent": "Please check the box so we can contact you about the call.",
     "too soon": "That time is too close now. Please pick a later one.", "too far ahead": "That time is not open yet. Please pick an earlier one.",
     "too many tries": "Too many tries from this connection.", "unavailable": "That time is no longer open. Please pick another." };
   function loadBooked() {

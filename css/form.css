@@ -1,0 +1,212 @@
+/* Online Presence Co. forms: quote, booking, thank-you. Fields sit on white. */
+[hidden]{display:none!important}
+.nb{white-space:nowrap}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-6) var(--s-5);--line:var(--petrol-500)}
+.form>*,.form fieldset{min-width:0}
+.form .full,.form .send,.form .note{grid-column:1/-1}
+.form fieldset{border:0;margin:0;padding:0}
+.form label,.form legend{display:block;font-weight:600;padding:0}
+.form .hp{position:absolute!important;left:-9999px;width:1px!important;height:1px;min-height:0!important;opacity:0}
+.form a,.sent a:not(.btn){text-underline-offset:.2em}
+
+/* text fields */
+.form :is(input:not([type=checkbox],[type=radio],[type=hidden]),select,textarea){display:block;width:100%;margin-top:var(--s-2);min-height:3.5rem;padding:.75rem 1rem;border:2px solid var(--line);border-radius:var(--r-2);background-color:#fff;color:var(--petrol-950);font:500 1.125rem/1.4 var(--text);transition:border-color var(--d-ui) ease,background-color var(--d-ui) ease}
+.form textarea{resize:vertical;min-height:6.5rem}
+.form select{appearance:none;cursor:pointer;padding-right:3rem;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23002029' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 1rem center/1.25rem no-repeat}
+.form ::placeholder{color:var(--petrol-600);opacity:1}
+.form [aria-invalid]::placeholder{color:var(--petrol-700)}
+@media(hover:hover){.form :is(input,select,textarea):hover{border-color:var(--petrol-800)}}
+/* filled: the answer sits on a pale ground, so what is left to do stays white */
+.form :is(input,textarea)[data-filled]{border-color:var(--petrol-800);background-color:var(--petrol-50)}
+.form :is(input:not([type=checkbox],[type=radio]),select,textarea):focus{outline:4px solid var(--sky-300);outline-offset:0;border-color:var(--petrol-950);background-color:#fff;border-radius:var(--r-2)}
+.form :is(input:not([type=checkbox],[type=radio]),textarea)[aria-invalid]{border-color:var(--lens-600);background-color:var(--lens-50)}
+.form [aria-invalid]:focus{outline-color:var(--lens-300)!important}
+.form :-webkit-autofill{-webkit-text-fill-color:var(--petrol-950);box-shadow:inset 0 0 0 99px var(--petrol-50)}
+.form small{display:block;font-weight:400;font-size:var(--t-xs);line-height:1.4;color:var(--petrol-700);margin-top:var(--s-2)}
+/* messages: beside the field they are about, with a sign as well as a colour */
+.fe,.form small.bad,.bk-err{display:block;color:var(--lens-700);font-weight:600;font-size:var(--t-sm);line-height:1.35;margin-top:var(--s-2);padding-left:1.625rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%23a9012f'/%3E%3Cpath d='M10 4.500v7' stroke='%23fff' stroke-width='2.600' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='15' r='1.500' fill='%23fff'/%3E%3C/svg%3E") 0 .1rem/1.125rem no-repeat}
+.form label:has(.fe) small:not(.bad){display:none}
+
+/* tick boxes */
+.form :is([type=checkbox],[type=radio]){appearance:none;flex:none;width:1.625rem;height:1.625rem;margin:0;border:2px solid var(--line);border-radius:var(--r-1);background:#fff;cursor:pointer;display:grid;place-items:center;transition:background-color var(--d-press) ease,border-color var(--d-press) ease}
+.form [type=radio]{border-radius:50%}
+.form [type=checkbox]::after{content:"";width:1rem;height:1rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 8.500 3.500 3.500L13 4.500'/%3E%3C/svg%3E") center/contain no-repeat;opacity:0;transform:scale(.7);transition:transform var(--d-ui) var(--out),opacity var(--d-press) ease}
+.form [type=checkbox]:checked{background:var(--petrol-950);border-color:var(--petrol-950)}
+.form [type=checkbox]:checked::after{opacity:1;transform:none}
+.form [type=checkbox][aria-invalid]{border-color:var(--lens-600);background-color:var(--lens-50)}
+.form .chk{display:flex;gap:var(--s-3);align-items:flex-start;cursor:pointer}
+.chks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-2);margin-top:var(--s-3)}
+.chks .chk{align-items:center;min-height:3.5rem;padding:.75rem 1rem;border:2px solid var(--line);border-radius:var(--r-2);line-height:1.25;transition:border-color var(--d-ui) ease,background-color var(--d-ui) ease,transform var(--d-press) var(--out)}
+.chks .chk:active{transform:scale(.985)}
+@media(hover:hover){.chks .chk:hover{border-color:var(--petrol-800)}}
+.chks .chk:has(:checked){background:var(--sky-100);border-color:var(--petrol-950)}
+.chks .chk:has(:focus-visible){outline:4px solid var(--sky-600);outline-offset:2px}
+.chks .chk :focus-visible{outline:0}
+.form .consent{flex-wrap:wrap;font-size:.9375rem;line-height:1.5;font-weight:400;color:var(--petrol-900);padding-block:var(--s-2)}
+.form .consent>span:not(.fe){flex:1;min-width:0}
+.form .consent .fe{flex:0 0 100%;order:-1;margin:0}
+.form .note{font-size:.9375rem;color:var(--petrol-700)}
+
+/* the button, and the same button while it is sending */
+.form .btn{min-height:4rem;min-width:min(100%,17rem);padding-inline:2rem;font-size:var(--t-md);--btn:var(--lens-600);--btn-hover:var(--lens-700)}
+.form .btn:disabled{background:var(--petrol-800);cursor:progress;transform:none}
+.form .btn:disabled::before{content:"";width:1.25rem;height:1.25rem;border-radius:50%;border:3px solid var(--petrol-500);border-top-color:#fff;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.form:has([aria-busy]) :is(label,fieldset){opacity:.65;pointer-events:none}
+.form :is(label,fieldset){transition:opacity var(--d-ui) ease}
+
+/* sent, and not sent */
+.sent{display:none}
+.sent.on{display:block}
+.sent b{display:block}
+.sent.bad{padding:var(--s-5);border-radius:var(--r-3);background:var(--lens-100);color:var(--lens-950)}
+.sent.bad:focus{outline:3px solid var(--lens-600);outline-offset:2px}
+.sent.bad b{font:570 var(--t-lg)/1.15 var(--display);font-stretch:112%;letter-spacing:var(--tr-lg)}
+.sent.bad p{margin-top:var(--s-2)}
+.sent[data-sent].on~form{display:none}
+
+@media(max-width:44rem){
+  .form{grid-template-columns:minmax(0,1fr);gap:var(--s-5)}
+  .form .btn{width:100%}
+}
+@media(max-width:23.5rem){.form :is(input:not([type=checkbox],[type=radio],[type=hidden]),select,textarea){padding-inline:.75rem}.chks .chk{padding-inline:.625rem;gap:.5rem}}
+
+
+/* ---------- quote page (loads before quote.css, so rules that change it carry .q) ---------- */
+.q .q__form>*{max-width:54rem}
+.q .q__form>.sent.on{max-width:38rem}
+.sent-note{margin-top:var(--s-4)}
+.form [data-opt]{font-weight:400;color:var(--petrol-700)}
+.brief{padding:.75rem 1rem;border-radius:var(--r-2);background:var(--sky-300);font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.catch{margin-top:var(--s-8);padding:var(--s-5) var(--s-6);border-radius:var(--r-3);background:var(--petrol-100)}
+.catch p{margin-top:var(--s-2);line-height:1.5;max-width:38em}
+.sent[data-sent].on~.catch{display:none}
+
+/* the panel: a sheet of paper, one sample ad, and how to reach us */
+.qs{position:sticky;top:var(--nav);display:grid;grid-template-columns:8.25rem minmax(0,1fr);gap:clamp(1.5rem,2vw,2.25rem) var(--s-6);align-items:center;padding:clamp(1.75rem,2.2vw,2.5rem) var(--edge) var(--s-6) clamp(1.75rem,3.6vw,4rem)}
+.qs__paper{position:relative;grid-column:1/-1}
+.q .qs .show{max-width:none}
+.js .q .qs .show[hidden]{position:absolute;inset:0 0 auto}
+.qs__ad{align-self:start;aspect-ratio:9/14;border:.3125rem solid var(--petrol-950);border-radius:1.375rem;background:var(--petrol-950);overflow:hidden;box-shadow:var(--lift)}
+.qs__ad :is(img,video){display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;border-radius:1.0625rem}
+.qs__text{display:grid;gap:var(--s-3);line-height:1.45}
+.qs__cap{display:flex;align-items:center;gap:var(--s-3);font-weight:600}
+.q .qs .show__say{margin:0}
+.q .qs .q__or{margin:0}
+.q .sheet2__top b{font-size:var(--t-lg);letter-spacing:var(--tr-lg)}
+.q .sheet2__top .mark{width:1.75rem;height:1.75rem}
+.q .sheet2__us{margin-top:var(--s-5)}
+.us em{display:block;padding:.375rem .625rem .4375rem;border-radius:var(--r-1);background:var(--sky-100);font-style:normal;font-weight:500;font-size:.9375rem;line-height:1.35}
+.us li:has(em){align-items:start}
+.us li:has(em) span{padding-top:.375rem}
+.q:has([data-sent].on) :is(.qs__paper,.qs__ad,.qs__text){display:none}
+.q:has([data-sent].on) .qs{display:block}
+.q .done{margin-inline:auto}
+
+/* choice cards: from phones up to small laptops the picture stands above the words */
+@media(max-width:75rem){
+  .form.form .pick2{flex-direction:column;align-items:stretch;gap:0;padding:0}
+  .form.form .pick2 svg{width:100%;height:4.75rem;align-self:auto;margin-top:var(--s-2)}
+  .form.form .pick2 input{position:absolute;right:.75rem;bottom:.75rem}
+  .form.form .pick2 span{display:flex;align-items:center;min-height:3.25rem;padding:.5rem 2.75rem .5rem .875rem;font-size:1rem;background:#fff;color:var(--petrol-950);box-shadow:inset 0 0 0 2px var(--petrol-100);border-radius:0 0 var(--r-3) var(--r-3);flex:1}
+  .q .qs{grid-template-columns:7.5rem minmax(0,1fr);gap:var(--s-6) var(--s-5)}
+  .ring__no{display:none!important}
+  .ring__card{grid-template-columns:auto minmax(0,1fr) auto}
+  .b__side .ring__card{left:4.5rem}
+  .q :is(.you div,.us li){grid-template-columns:minmax(0,6.5rem) minmax(0,1fr);gap:var(--s-3)}
+}
+@media(min-width:60.01rem){.brief{display:none}}
+@media(min-width:60.01rem) and (max-width:75rem){.form.bk-form legend{font-size:1.375rem;gap:var(--s-2);white-space:nowrap}.bk-month i{display:none}}
+@media(max-width:60rem){
+  .brief{position:sticky;bottom:var(--s-3);z-index:3;box-shadow:0 0 0 .5rem #fff,0 var(--s-3) 0 .5rem #fff}
+  .q .q__form>*{max-width:40rem}
+  .q .qs{position:static;margin-inline:auto;max-width:calc(40rem + 2*var(--gutter));padding:var(--s-12) var(--gutter);grid-template-columns:clamp(7rem,38vw - .75rem,13rem) minmax(0,1fr)}
+  .js .sheet2 .you{display:none}
+  .js .sheet2 .sheet2__us{display:none}
+}
+/* big screens: the ad grows and stands beside the sheet */
+@media(min-width:100rem){
+  .q.q{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .q .qs{grid-template-columns:minmax(0,17.5rem) minmax(0,1fr);grid-template-rows:auto auto;gap:var(--s-8) clamp(2rem,2.4vw,3rem);min-height:calc(100svh - var(--nav));align-content:center}
+  .qs__ad{grid-area:1/1/3/2;align-self:center;border-width:.5rem;border-radius:var(--r-5)}
+  .qs__ad :is(img,video){border-radius:calc(var(--r-5) - .5rem)}
+  .qs__paper,.qs__text{grid-column:2}
+}
+
+/* ---------- booking and its thank-you ---------- */
+.bk-month i{font-style:normal}
+.bk-form .bk-month{margin-left:auto;white-space:nowrap;font:600 var(--t-sm)/1.2 var(--text);letter-spacing:0;color:var(--petrol-700);text-align:right}
+.form.bk-form legend{width:100%}
+.bk-form .bk-days+.bk-err,.bk-form legend+.bk-err{margin-top:var(--s-3)}
+.bk-times .bk-on{grid-column:1/-1;margin-top:var(--s-2)}
+/* before a time is picked this is a sentence, not a box that looks like a field */
+.bk-form .bk-chosen:empty{min-height:0;padding:0;box-shadow:none;font-size:var(--t-base)}
+.bk-form .bk-chosen:empty::before{content:"No time picked yet"}
+
+/* the clock, with the call you'll get */
+.ring{position:relative}
+.ring__card{position:absolute;left:clamp(7.5rem,11vw,11rem);bottom:-.25rem;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:var(--s-3);padding:.75rem .875rem;border-radius:var(--r-4);background:var(--petrol-950);color:#fff;box-shadow:var(--lift);line-height:1.25;width:max-content}
+.ring__card .mark{width:2.25rem;height:2.25rem}
+.ring__card p{text-wrap:nowrap}
+.ring__card b{display:block;font-weight:600}
+.t .ring__card{left:auto;right:0}
+.ring__card span{display:block;font-size:var(--t-xs);color:var(--petrol-200)}
+.ring__card i{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%}
+.ring__card i svg{width:1.25rem;height:1.25rem}
+.ring__no{background:var(--lens-600)}
+.ring__no svg{transform:rotate(135deg)}
+.ring__yes{background:var(--sky-300);color:var(--petrol-950)}
+.b__know{display:grid;gap:var(--s-4);margin-top:var(--s-2);line-height:1.45}
+.b__know h2{font-size:var(--t-md);letter-spacing:-.01em}
+.b__know p{margin-top:.1875rem;max-width:27rem}
+.b__know a{font-weight:600;text-underline-offset:.2em}
+
+/* thank-you: one ad large, two beside it */
+.tv{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s-8) clamp(2rem,5vw,6rem);align-items:center}
+.tv .lead{margin-top:var(--s-5);color:var(--fg-2)}
+.tv__acts{display:flex;align-items:center;gap:var(--s-4);margin-top:var(--s-8)}
+.tv__ads{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(1rem,1.8vw,1.75rem)}
+.tv__big{grid-row:1/3}
+.tv__ads a{display:block;text-decoration:none}
+.tv__pic{position:relative;display:block;border-radius:var(--r-5);overflow:hidden;background:var(--petrol-950);transition:transform var(--d-move) var(--out)}
+.tv__pic :is(img,video){display:block;width:100%;height:auto;aspect-ratio:1/1.02;object-fit:cover;object-position:50% 66%}
+.tv__big .tv__pic :is(img,video){aspect-ratio:9/13.6;object-position:50% 40%}
+.tv__go{position:absolute;left:.75rem;bottom:.75rem;display:flex;align-items:center;gap:.5rem;min-height:2.5rem;padding:0 .875rem 0 .75rem;border-radius:var(--r-2);background:#fff;color:var(--petrol-950);font-weight:600;font-size:1rem;font-variant-numeric:tabular-nums}
+.tv__ads li:not(.tv__big) .tv__go{top:.75rem;bottom:auto;min-height:2.25rem} /* clear of the captions, which sit low in these two */
+.tv__go svg{width:1rem;height:1rem}
+.tv__ads b{display:block;margin-top:var(--s-3);font-weight:600;line-height:1.35;text-wrap:pretty}
+.tv__big b{font:570 var(--t-lg)/1.2 var(--display);font-stretch:112%;letter-spacing:var(--tr-lg);text-wrap:balance}
+@media(hover:hover){.tv__ads a:hover .tv__pic{transform:scale(.985)}.tv__ads a:hover b{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:2px}}
+
+@media(max-width:60rem){
+  .b__side .ring{align-self:center}
+  .b__side .ring__card{display:none}
+  .b__know{order:1;grid-column:1/-1;margin-top:var(--s-4);gap:var(--s-6)}
+  .t .t__grid{grid-template-columns:minmax(0,1fr) auto}
+  .t__say{display:contents}
+  .t__say h1{align-self:center}
+  .t .t__say>:not(h1){grid-column:1/-1;margin-top:0}
+  .t .ring{order:0;grid-area:1/2}
+  .t .t__say h1{grid-area:1/1}
+  .t .ring .clockbox{width:clamp(6.25rem,24vw,13rem)}
+  .t .ring__card{display:none}
+  .tv{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:44rem){
+  /* the promise takes the full width, so a typed email address fits on one line */
+  .q .qs{align-items:start;row-gap:var(--s-3)}
+  .qs__text{display:contents}
+  .qs__paper{margin-bottom:var(--s-6)}
+  .q .qs .show__say{grid-column:1/-1;grid-row:2;margin-bottom:var(--s-5)}
+  .qs__ad{grid-row:3/6}
+  .qs__cap{grid-area:3/2;align-self:end;gap:var(--s-2)}
+  .qs__text p:not([class]){grid-area:4/2}
+  .q .qs .q__or{grid-area:5/2}
+  .t .t__say h1{font-size:min(8.8vw,2.75rem)}
+  .tv__ads{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--s-6)}
+  .tv__big{grid-area:1/1/2/3}
+  .tv__pic :is(img,video){aspect-ratio:1/1.32;object-position:50% 78%}
+  .tv__big .tv__pic :is(img,video){aspect-ratio:1/1.12;object-position:50% 36%}
+  .tv__ads li:not(.tv__big) .tv__go{left:.5rem;top:.5rem;min-height:1.875rem;padding:0 .625rem 0 .5rem;font-size:.875rem;gap:.375rem}
+  .tv__ads li:not(.tv__big) .tv__go svg{width:.75rem;height:.75rem}
+}

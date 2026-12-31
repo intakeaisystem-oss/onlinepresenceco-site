@@ -1,0 +1,69 @@
+/* /faq/ only */
+
+/* 1. Thread */
+.ask1{--bar:4rem}
+.ask1__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(2rem,4vw,5rem);align-items:center;min-height:min(100svh - var(--nav) - var(--bar),58rem);padding-block:1.5rem 2.5rem}
+.ask1 h1{font-size:min(var(--t-4xl),7vw)}
+.ask1 .lead{margin-top:var(--s-6)}
+.ask1__act{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-6)}
+.thread ul{display:flex;flex-direction:column;gap:.5rem}
+.thread li{position:relative;max-width:88%;font:570 clamp(1.25rem,1.95vw,2.5rem)/1.14 var(--display);font-stretch:110%;letter-spacing:-.022em}
+.thread li p{padding:.62em .85em .7em;border-radius:1.1em}
+.you{align-self:flex-end}
+.us{align-self:flex-start}.us p{background:#fff;border-bottom-left-radius:.3em}
+.us+.you{margin-top:.75rem}
+.us svg{position:absolute;right:100%;bottom:0;margin-right:.75rem;width:2.75rem;height:2.75rem;padding:.5rem;border-radius:50%;background:var(--petrol-950);color:#fff}
+.you a{display:flex;align-items:center;min-height:2.75rem;padding:.62em .85em .7em;border-radius:1.1em .3em 1.1em 1.1em;border-radius:1.1em 1.1em .3em 1.1em;background:var(--lens-600);color:#fff;text-decoration:none;transition:background-color var(--d-ui) ease,transform var(--d-press) var(--out)}
+.you a::after{content:"";display:inline-block;width:.42em;height:.42em;flex:none;margin:0 .1em .18em .55em;border:solid currentColor;border-width:0 .13em .13em 0;transform:rotate(45deg)}
+.you a:active{transform:scale(.98)}
+@media(hover:hover){.you a:hover{background:var(--petrol-950)}}
+/* phones can text; a computer gets the call and email buttons instead */
+.thread__text{width:100%;margin-top:1.25rem}
+@media(hover:hover) and (pointer:fine){.thread__text{display:none}}
+
+/* 2. Groups */
+.qa{padding-bottom:var(--section)}
+.qa__bar{position:sticky;top:var(--nav);z-index:20;background:var(--bg)}
+.qa__bar .wrap{display:flex;gap:var(--s-2);padding-block:.5rem}
+.qa__bar a{display:flex;align-items:center;min-height:3rem;padding:0 1.25rem;border-radius:var(--r-2);background:var(--soft);text-decoration:none;font-weight:600;transition:background-color var(--d-ui) ease,transform var(--d-press) var(--out)}
+.qa__bar a:active{transform:scale(.97)}
+.qa__bar a[aria-current]{background:var(--petrol-950);color:#fff}
+@media(hover:hover){.qa__bar a:not([aria-current]):hover{background:var(--petrol-300)}}
+.grp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,4vw,4.5rem);padding-top:clamp(3rem,5.5vw,6rem);scroll-margin-top:3rem}
+.grp__side h2{margin-bottom:clamp(1.25rem,2vw,2rem)}
+.grp__art{aspect-ratio:27/19;border-radius:var(--r-5);overflow:hidden;background:var(--lens-600)}
+.grp__art svg{width:100%;height:100%}
+.g-sky{background:var(--sky-300)}.g-deep{background:var(--petrol-800)}
+.qs{align-self:start;display:grid;gap:.25rem}
+.qs details p{max-width:36em}
+.qs details{scroll-margin-top:calc(var(--nav) + 5.5rem)}
+@media(min-width:60.01rem){.grp__side{position:sticky;top:calc(var(--nav) + 4rem + 1.5rem);align-self:start}}
+
+/* 3. Number */
+.ring{padding-block:clamp(3.5rem,6vw,6.5rem) clamp(2.5rem,4vw,4.5rem);overflow:clip}
+.ring__top{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s-6) var(--s-12)}
+.ring__top h2{max-width:11em}
+.ring__act{display:flex;gap:var(--s-2);flex:none}
+.ring__no{display:flex;align-items:center;min-height:2.75rem;width:max-content;margin-top:clamp(1.5rem,3vw,3rem);margin-left:-.04em;font:570 min((100vw - 2*var(--gutter))/7.2,15.6rem)/1 var(--display);font-stretch:112%;letter-spacing:-.05em;white-space:nowrap;text-decoration:none;font-variant-numeric:lining-nums;transition:color var(--d-ui) ease}
+@media(hover:hover){.ring__no:hover{color:var(--lens-200)}}
+
+@media(max-width:75rem){.us svg{display:none}}
+@media(max-width:60rem){
+  .ask1__grid{grid-template-columns:minmax(0,1fr);min-height:0;gap:var(--s-8);padding-block:1rem 2.5rem}
+  .ask1 h1{font-size:var(--t-4xl)}
+  .ask1 .lead{margin-top:var(--s-3)}.ask1__act{margin-top:var(--s-5)}
+  .thread li{font-size:clamp(1.25rem,3.2vw,1.75rem)}
+  .grp{grid-template-columns:minmax(0,1fr);gap:var(--s-5)}
+  .grp__art{aspect-ratio:2/1}
+  .ring__top{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:44rem){
+  .ask1__act .btn{flex:1 1 auto}
+  .thread li{font-size:min(1.25rem,4.7vw)}.you a{white-space:nowrap}
+  .qa__bar .wrap{gap:.375rem}
+  .qa__bar a{flex:1 1 auto;justify-content:center;padding:0 .5rem;font-size:.9375rem;white-space:nowrap}
+  .grp__art{aspect-ratio:3/2}
+  .qs details{background:#fff}
+  .qs summary{padding-inline:1.125rem}.qs details p{padding:0 1.125rem 1.25rem}
+}
+@media(max-width:23.5rem){.qa__bar a{font-size:.875rem;padding:0 .3rem}.ask1__act .btn{padding-inline:1rem}}

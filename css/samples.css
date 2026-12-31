@@ -1,0 +1,154 @@
+/* /samples/ only */
+
+/* 1. Screening. --h is the height of the big frame, --s the width of a waiting ad. The chosen ad's own small picture leaves the row, so nothing shows twice. */
+.show{clip-path:none;--h:min(100svh - var(--nav) - 5.75rem,46vw,62rem);--w:calc(var(--h)*.5625);--s:calc(var(--h)*.32);--g:clamp(.75rem,1.4vw,1.25rem)}
+.show__grid{display:grid;grid-template:"ad top say" auto "ad picks say" minmax(0,1fr) "bar names say" auto/var(--w) calc(2*var(--s) + var(--g)) minmax(0,1fr);column-gap:clamp(1.5rem,2.6vw,3rem);padding-block:.75rem 1.5rem}
+.show__top{grid-area:top;position:relative;padding-right:3.5rem}
+.show__top h1{font-size:min(var(--t-3xl),calc(var(--s)*.4))}
+.show__top .lead{margin-top:var(--s-4);max-width:24em}
+.show__top .icon-btn{position:absolute;right:0;top:.25rem}
+.is-playing .show__top .icon-btn{visibility:hidden}
+.show .player__frame{grid-area:ad;height:var(--h);width:var(--w);margin:0;max-width:none;z-index:2}
+.show__play{position:absolute;left:1rem;bottom:1rem}
+.show__play svg{width:1.125rem;height:1.125rem}
+/* while the ad runs, only the pause sign stays on it */
+.is-playing .show__play{width:3.25rem;padding:0}
+.is-playing .show__play span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.show .player__bar{grid-area:bar;margin-top:var(--s-2)}
+.show .picks{grid-row:2/4;grid-column:2;align-self:end;display:flex;flex-direction:row;align-items:flex-start;gap:var(--g);height:auto;margin:0;max-width:none;width:auto}
+.show .pick{display:block;flex:none;width:var(--s)}
+.show .pick[aria-pressed=true]{display:none}
+.show .pick i{height:auto;width:100%;aspect-ratio:9/13.6;border-radius:var(--r-3);box-shadow:none}
+/* trimmed at the car roof only: whole head, shoulders and caption stay in */
+.show .pick :is(img,video){width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.show .pick span{display:block;height:3.25rem;margin-top:var(--s-3);color:var(--fg-2);font-size:var(--t-sm);line-height:1.3}
+.show .pick b{font-size:1.0625rem;margin-bottom:.15rem;line-height:1.15;color:var(--fg);text-wrap:wrap}
+@media(hover:hover){.show .pick:hover b{text-decoration:underline;text-underline-offset:.25em}}
+
+/* prompter: the line being said sits at the red marker, large; tap any line to jump to it */
+.prompt{grid-area:say;position:relative;min-height:0;background:var(--soft);border-radius:var(--r-5);overflow:hidden;--pt:clamp(1.25rem,3svh,2.25rem);--pl:clamp(2.75rem,3.6vw,4rem);--fs:clamp(1.375rem,1.95vw,2.625rem)}
+.prompt .lines{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:none;padding:var(--pt) var(--s-5) 40%;-webkit-mask:linear-gradient(#000 calc(100% - 5rem),transparent);mask:linear-gradient(#000 calc(100% - 5rem),transparent)}
+.prompt .lines::-webkit-scrollbar{display:none}
+.prompt__cue{position:absolute;z-index:1;left:clamp(1rem,1.4vw,1.5rem);top:calc(var(--pt) + .6em);font-size:var(--fs);width:.55em;height:.66em}
+.prompt .line{display:block;padding:.35em .25em .35em calc(var(--pl) - var(--s-5));font:570 var(--fs)/1.12 var(--display);font-stretch:108%;letter-spacing:var(--tr-xl);color:var(--petrol-300);text-wrap:balance;transition:color var(--d-ui) ease}
+.prompt .line time{display:none}
+.prompt .line.is-on,.show:not(.is-held) .prompt li:first-child .line{background:none;color:#fff}
+@media(hover:hover){.prompt .line:hover{background:none;color:#fff}}
+.prompt__all{display:none}
+
+/* no JavaScript: three real players in a row */
+.show__more{grid-row:2/4;grid-column:2/4;align-self:end;display:flex;gap:var(--g)}
+.show__more video{width:calc(var(--h)*.42);aspect-ratio:9/16;object-fit:cover;border-radius:var(--r-3)}
+html:not(.js) .show__grid{grid-template:"ad top" auto "ad picks" 1fr "say say" auto/auto minmax(0,1fr);row-gap:var(--s-5)}
+html:not(.js) .show__more{grid-row:2;grid-column:2}
+html:not(.js) .prompt .lines{position:static;-webkit-mask:none;mask:none;padding-bottom:var(--pt)}
+
+/* 2. Before and after */
+.cuts__grid{display:grid;grid-template:"head cmp" auto "say cmp" 1fr/minmax(0,1fr) auto;column-gap:clamp(2rem,5.5vw,7rem);row-gap:clamp(1.5rem,2.6vw,2.5rem)}
+.cuts__head{grid-area:head}.cuts__cmp{grid-area:cmp}.cuts__say{grid-area:say}
+.cuts .cmp{height:min(100svh - var(--nav) - 7rem,54rem,68vw);min-height:30rem}
+.cuts__try{width:0;min-width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);margin-top:var(--s-4)}
+.cuts__try .btn{flex:none}.cuts__try .btn svg{width:1rem;height:1rem;flex:none}
+/* two cuttings from the script: what went, and the words either side of it */
+.snips{display:grid;gap:clamp(.75rem,1.2vw,1.25rem)}
+.snip{padding:clamp(1.125rem,1.9vw,2rem) clamp(1.25rem,2.2vw,2.25rem);font:570 clamp(1.375rem,2.35vw,3rem)/1.2 var(--display);font-stretch:110%;letter-spacing:-.026em;text-wrap:balance}
+.snip+.snip{margin-left:clamp(0rem,6%,4rem)}.snip:first-child{margin-right:clamp(0rem,6%,4rem)}
+.snip>i{font-style:normal;color:var(--petrol-600)}
+.snip del{color:var(--petrol-700);text-decoration:none;background:linear-gradient(var(--lens-600),var(--lens-600)) 0 56%/100% .11em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.motion .cuts:not(.is-cut) .snip del{background-size:0 .11em}
+.motion .is-cut .snip del{transition:background-size .6s var(--inout) .25s}
+.motion .is-cut .snip+.snip del{transition-delay:.7s}
+.snip span{border-radius:.2em;transition:background-color .12s linear}
+.snip .is-on{background:var(--lens-200);box-shadow:0 0 0 .1em var(--lens-200)}
+.len{display:grid;gap:var(--s-2);margin-top:clamp(1.5rem,2.4vw,2.25rem)}
+.len div{display:grid;grid-template-columns:calc(var(--n)/24*56%) minmax(0,1fr);gap:var(--s-4);align-items:center}
+.len i{display:block;height:2.25rem;border-radius:var(--r-1);background:var(--petrol-900)}
+.len div+div i{background:var(--lens-600)}
+.len b{font:570 var(--t-lg)/1.1 var(--display);font-stretch:112%;letter-spacing:var(--tr-lg)}
+.cuts__note{margin-top:var(--s-5);max-width:36em;color:var(--fg-2)}
+
+/* 3. Wall */
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(17.5rem,21vw,25rem);grid-template-areas:"dog dog sun tooth" "dog dog sun hair" "tree tv tv gym" "tree sheet sheet gym";gap:clamp(.75rem,1.4vw,1.5rem)}
+.card{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r-5);padding:clamp(1.125rem,1.7vw,1.875rem);background:var(--c);color:var(--ci,var(--petrol-950))}
+.card p{position:relative;z-index:1;font:570 var(--t-lg)/1.1 var(--display);font-stretch:112%;letter-spacing:var(--tr-lg);text-wrap:balance}
+.card small{position:relative;z-index:1;font-size:var(--t-sm);margin-top:var(--s-2)}
+.card svg{overflow:visible;position:absolute;left:0;bottom:0;width:100%;max-width:none}
+.c-dog{grid-area:dog;--c:var(--lens-200)}.c-sun{grid-area:sun;--c:var(--sky-300)}.c-tooth{grid-area:tooth;--c:var(--petrol-900);--ci:#fff}.c-hair{grid-area:hair;--c:var(--lens-300)}
+.c-tree{grid-area:tree;--c:var(--sky-200)}.c-tv{grid-area:tv;--c:var(--lens-600);--ci:#fff}.c-gym{grid-area:gym;--c:var(--petrol-200)}.c-sheet{grid-area:sheet;--c:var(--petrol-800);--ci:#fff}
+.c-dog p{font-size:clamp(1.75rem,3.1vw,3.5rem);line-height:1.02;letter-spacing:-.032em;max-width:9em}
+.c-dog svg{height:100%}
+.c-sun svg,.c-gym svg{height:66%}.c-tree svg{height:76%}
+.c-sun p,.c-tree p,.c-gym p{font-size:clamp(1.375rem,2.15vw,2.625rem);line-height:1.06;letter-spacing:-.028em}
+.c-tooth svg,.c-hair svg{height:42%}
+.card--wide p{font-size:clamp(1.375rem,1.95vw,2.25rem)}
+.card--wide svg{left:auto;right:3%;width:52%;height:94%}.card--wide p,.card--wide small{width:44%}
+/* the dog's ears go up when the card comes into view, and the cell keeps being retyped */
+.dog__ears{transform-origin:584px 84px}
+.motion .wall:not(.is-in) .dog__ears{transform:scaleY(.42)}
+.motion .wall:not(.is-in) .hear path{opacity:0}
+.motion .is-in .dog__ears{transition:transform .5s cubic-bezier(.34,1.56,.64,1) .75s}
+.motion .is-in .hear path{transition:opacity .2s ease .15s}.motion .is-in .hear path:nth-child(2){transition-delay:.3s}.motion .is-in .hear path:nth-child(3){transition-delay:.45s}
+@keyframes type{0%,8%{clip-path:inset(0 100% 0 0)}55%,100%{clip-path:inset(0)}}
+@keyframes caret{0%,8%{transform:translateX(-45px)}55%,100%{transform:none}}
+.motion:not(.halted) .is-in .typed{animation:type 3s steps(6) infinite}
+.motion:not(.halted) .is-in .caret{animation:caret 3s steps(6) infinite}
+
+@media(max-width:75rem){
+  /* no room for a third column: the script runs underneath, the line being said and the one after it */
+  .show{--h:min(100svh - var(--nav) - 5.75rem,(100vw - 2*var(--gutter) - 5rem)/1.2,56rem)}
+  .show__grid{grid-template:"ad top" auto "ad picks" minmax(0,1fr) "bar names" auto "say say" auto/var(--w) minmax(0,1fr);padding-bottom:clamp(2rem,5vw,3.5rem)}
+  .show .picks{justify-self:start}
+  .show__top h1{font-size:min(var(--t-3xl),6.4vw)}
+  .prompt{margin-top:var(--s-6);--fs:var(--t-xl);display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s-4) var(--s-8);padding:var(--pt) clamp(1.125rem,2.4vw,2rem)}
+  .prompt .lines{position:static;padding:0;-webkit-mask:none;mask:none;overflow:visible;flex:1}
+  .prompt__cue{display:none}
+  .prompt .line{padding:.3em 0;text-wrap:pretty}
+  .js .prompt:not(.is-all) li{display:none}
+  .js .prompt:not(.is-all) li:has(.is-on),.js .prompt:not(.is-all) li:has(.is-on)+li,.js .prompt:not(.is-all) .lines:not(:has(.is-on)) li:nth-child(-n+2){display:block}
+  .js .prompt__all{display:inline-flex;align-items:center;flex:none;min-height:2.75rem;font-weight:600;text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:2px;text-decoration-color:var(--petrol-400)}
+  .wall{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(13rem,36vw,22rem);grid-template-areas:"dog dog" "dog dog" "sun tooth" "sun hair" "tv tv" "tree gym" "tree gym" "sheet sheet"}
+  .c-dog p{font-size:var(--t-2xl)}.card--wide p,.c-sun p,.c-tree p,.c-gym p{font-size:var(--t-xl)}
+}
+@media(max-width:60rem){
+  .cuts__grid{display:flex;flex-direction:column}
+  .cuts__cmp{align-self:center;width:min(100%,27rem,(100svh - 10rem)*.5625)}
+  .cuts .cmp{height:auto;min-height:0;width:100%}
+}
+@media(max-width:44rem){
+  /* phone: the ad, and beside it the two others, one above the other */
+  .show{--s:5.75rem;--g:.75rem;--h:min(100svh - var(--nav) - 14.5rem,(100vw - 2*var(--gutter) - var(--g) - var(--s))/.5625)}
+  .show__grid{grid-template:"top top" auto "ad picks" var(--h) "bar bar" auto "say say" auto/var(--w) minmax(0,1fr);column-gap:var(--g);justify-content:center;padding-block:1rem 2.5rem}
+  .show__top{margin-bottom:var(--s-4)}
+  .show__top h1{font-size:var(--t-3xl)}
+  .show__top .lead{margin-top:var(--s-2);font-size:var(--t-base);margin-right:-3.5rem}
+  .show .picks{grid-area:picks;align-self:stretch;flex-direction:column;justify-content:space-between;width:100%}
+  .show .pick{width:100%}
+  .show .pick i{border-radius:var(--r-2);aspect-ratio:9/12.4}
+  .show .pick span{height:auto;margin-top:var(--s-2);font-size:.9375rem;line-height:1.2}.show .pick b{font-size:.9375rem;font-stretch:104%;letter-spacing:-.02em}
+  .show .player__in{border-radius:1rem}
+  .show__play{left:.625rem;bottom:.625rem;padding-inline:1rem}
+  .show .player__bar{margin-top:var(--s-1);min-height:2.75rem}
+  .prompt{flex-direction:column;align-items:stretch;margin:var(--s-2) calc(var(--gutter)*-.4) 0;--fs:1.5rem;gap:var(--s-2);padding-bottom:var(--s-2)}
+  .cuts__cmp{width:min(100%,27rem)}
+  .len div{grid-template-columns:1fr;gap:var(--s-1)}.len i{width:calc(var(--n)/24*100%)}.len div+div{margin-top:var(--s-2)}
+  .wall{grid-auto-rows:12rem;grid-template-areas:"dog dog" "dog dog" "sun tree" "sun tree" "tooth tooth" "tv tv" "hair gym" "hair gym" "sheet sheet"}
+  .card p,.c-sun p,.c-tree p,.c-gym p{font-size:1.25rem;letter-spacing:var(--tr-lg);line-height:1.1}.c-dog p{font-size:1.875rem;max-width:7.5em}
+  .card{padding:1rem}.card small{font-size:.9375rem}
+  .card--wide p,.card--wide small{width:52%}.card--wide p{font-size:1.25rem}.c-tooth p{width:60%}
+  .card--wide svg{width:50%;right:-5%;height:100%}
+  /* tall and narrow here, so two of the bottles move to a shelf above */
+  .c-hair svg{width:190%;height:auto}.hair2{transform:translate(-154px,-116px)}
+  .c-sun svg,.c-tree svg,.c-gym svg{height:58%}
+  .c-tooth svg{left:auto;right:0;width:66%;height:auto}.c-tv .tags{display:none}
+  .snip+.snip,.snip:first-child{margin-inline:0}
+}
+@media(max-width:23.5rem){
+  .show{--s:4.75rem}.show .pick b{font-size:.875rem}.show .pick span{font-size:.875rem}.show__play{font-size:1rem;padding-inline:.75rem}.show .seek{order:0;flex:1}
+  .wall{grid-auto-rows:13rem}.card:not(.c-dog) p{font-size:1.125rem}
+}
+/* no JavaScript, one column: the three players stand under each other */
+@media(max-width:60rem){
+  html:not(.js) .show{--w:min(100vw - 2*var(--gutter),24rem);--h:calc(var(--w)/.5625)}
+  html:not(.js) .show__grid{display:flex;flex-direction:column;align-items:center}
+  html:not(.js) .show__more{flex-direction:column}html:not(.js) .show__more video{width:var(--w)}
+}

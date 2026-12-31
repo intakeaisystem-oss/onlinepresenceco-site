@@ -1,0 +1,46 @@
+/* /404.html only */
+.lost{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(1.5rem,3vw,3rem);min-height:min(100svh - var(--nav),64rem);padding-block:1.5rem clamp(1.5rem,3vw,3rem);overflow:clip}
+.lost__top{display:grid;grid-template-columns:minmax(0,7.2fr) minmax(0,4.8fr);gap:var(--s-8);align-items:end}
+.lost h1{font-size:min(var(--t-4xl),7.4vw)}
+.lost__act{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-5)}
+.reel__in{position:relative;width:104vw;margin-left:-2vw;padding-top:1.75rem;display:grid;gap:.5rem}
+/* the three tracks share one set of columns; the fourth is the hole. Pictures, captions and sound all break there */
+.trk{display:grid;gap:.5rem;grid-template-columns:3fr 3.4fr 2.2fr 3.2fr 3fr 3.6fr}
+.trk>*{min-width:0}.trk--cap{position:relative;z-index:1}.trk .near{display:none}
+.trk--snd>:first-child{grid-column:1/4}.trk--snd>:last-child{grid-column:5/7}
+.trk--pic{height:clamp(11rem,38svh,24rem)}
+.trk--pic img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:var(--r-2)}
+.trk--cap>*{height:clamp(2.75rem,6.4svh,3.75rem);display:flex;align-items:center;padding-inline:1.25rem;border-radius:var(--r-1);background:#fff;color:var(--petrol-950);font:600 clamp(1rem,1.5vw,1.5rem)/1 var(--text);white-space:nowrap;overflow:hidden}
+.trk--cap>:first-child{padding-left:calc(2vw + var(--gutter)*.5)}
+.trk--cap .r{background:var(--lens-200)}
+.trk--snd{height:clamp(3.5rem,9svh,5.5rem)}
+.trk--snd .wave{padding:.375rem .75rem;border-radius:var(--r-1);background:var(--lens-800);color:var(--sky-300)}
+.hole{position:relative;border-radius:var(--r-2);background:none!important;box-shadow:none;outline:3px dashed #fff;outline-offset:-3px;display:grid;place-items:center}
+.hole b{font:570 clamp(1.75rem,5.4vw,6rem)/1 var(--display);font-stretch:112%;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.trk--cap .hole{padding:0;border-radius:var(--r-1)}
+.flat{outline:0;height:auto}
+.flat::after{content:"";width:100%;height:3px;border-radius:3px;background:var(--sky-300)}
+/* the playhead runs up to the missing frame and stops there */
+.head{position:absolute;top:0;bottom:-.5rem;left:calc((100% - 2.5rem)*8.6/18.4 + 1.25rem);width:4px;margin-left:-2px;background:var(--petrol-950)}
+.head::before{content:"";position:absolute;top:0;left:50%;width:1.75rem;height:1.625rem;margin-left:-.875rem;border-radius:.375rem .375rem .875rem .875rem;background:var(--petrol-950)}
+@keyframes stuck{0%,18%{transform:none}32%{transform:translateX(-24vw)}78%{transform:none}84%{transform:translateX(-.7vw)}90%,100%{transform:none}}
+.motion .head{animation:stuck 3.6s var(--out) .6s 2 both;animation-timing-function:cubic-bezier(.45,.05,.55,.95)}
+@media(max-width:60rem){
+  .lost{min-height:0;gap:var(--s-8);padding-top:1rem}
+  .lost__top{grid-template-columns:minmax(0,1fr);gap:var(--s-4)}
+  .lost h1{font-size:var(--t-4xl)}
+}
+@media(max-width:44rem){
+  .lost{min-height:calc(100svh - var(--nav));justify-content:flex-start}
+  .lost__act .btn{flex:1 1 auto}
+  /* three clips that fit the screen: what you wanted, the missing frame, where to go */
+  .trk .far{display:none}.trk .near{display:flex}
+  .reel{flex:1;display:flex}
+  .reel__in{width:100%;margin:0;padding-inline:.5rem;grid-template-rows:minmax(12rem,1fr) auto auto}
+  .trk{grid-template-columns:1fr 1.5fr 1fr}
+  .trk--pic{height:auto;min-height:0}.trk--pic img{height:0;min-height:100%}
+  .trk--cap>*,.trk--cap>:first-child{height:auto;min-height:4.75rem;padding:.625rem;white-space:normal;font-size:1.0625rem;line-height:1.15}
+  .trk--snd{height:4rem}.trk--snd>:first-child{grid-column:1}.trk--snd>:last-child{grid-column:3}.trk--snd .wave{overflow:hidden}.trk--snd .wave i:nth-child(n+11){display:none}
+  .hole b{font-size:min(15.500vw,4.250rem)}
+  .head{left:calc(.5rem + (100% - 2rem)/3.5 + .25rem)}
+}
