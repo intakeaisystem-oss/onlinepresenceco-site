@@ -1,27 +1,17 @@
-/* Online Presence Co. booking pages: days fall under their weekday, and the clock shows the chosen quarter hour.
+/* Online Presence Co. booking pages: days fall under their weekday.
    Picking, checking and sending are opc-book.js. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  /* the clock: hands and red wedge turn to the time in the text, the short way round */
-  const clock = $('[data-clock]'); let m = 0, h = 300;
-  const near = (from, to) => from + ((to - from) % 360 + 540) % 360 - 180;
-  const turn = text => {
-    const t = /(\d{1,2}):(\d{2})\s*([AP]M)?/i.exec(text || ''); if (!clock || !t) return;
-    m = near(m, t[2] * 6); h = near(h, t[1] % 12 * 30 + t[2] / 2);
-    clock.style.setProperty('--m', m + 'deg'); clock.style.setProperty('--h', h + 'deg');
-  };
   const when = $('[data-when]');
   if (when && !when.hidden) {
-    turn(when.textContent);
     const t = /^(.+) at (.+?) \u00b7 (.+)$/.exec(when.textContent);
     if (t) { const s = document.createElement('span'); s.textContent = t[2] + ', ' + t[3]; when.textContent = t[1].replace(/ (\d+)$/, '\u00a0$1'); when.append(' ', s); }
     $$('h1,[data-say]').forEach(n => n.textContent = n.textContent.replace(/'/g, '\u2019'));
   }
 
   const root = $('#bk'), form = root && $('form', root); if (!form) return;
-  const chosen = $('[data-chosen]'), days = $('[data-days]');
-  new MutationObserver(() => turn(chosen.textContent)).observe(chosen, { childList: true });
+  const days = $('[data-days]');
 
   /* a message about the day or time stands above the days, which is where the page scrolls to */
   days.before($('[data-err]', form));

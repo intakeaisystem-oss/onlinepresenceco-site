@@ -38,6 +38,6 @@
   full.addEventListener('play', () => { if (!pair.muted) { sound(false); site.run(pair); } });
   pair.addEventListener('pause', () => { if (!pair.muted) sound(false); });
 
-  /* the strikes are drawn and the dog hears the cheese when each comes into view */
-  [[$('.snips'), 'is-cut'], [$('.c-dog'), 'is-in']].forEach(([el, c]) => { const box = c === 'is-cut' ? cuts : $('.wall'); const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { box.classList.add(c); o.disconnect(); } }, { threshold: .4 }); o.observe(el); });
+  /* the strikes are drawn when they come into view */
+  const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { cuts.classList.add('is-cut'); o.disconnect(); } }, { threshold: .4 }); o.observe($('.snips'));
 })();

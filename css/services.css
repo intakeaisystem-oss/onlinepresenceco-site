@@ -118,8 +118,6 @@
 .mgr__main{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,1.6vw,1.75rem);padding:clamp(1.25rem,1.9vw,2rem)}
 .ab{display:flex;flex-direction:column;gap:var(--s-4)}
 .ab__ad{position:relative;aspect-ratio:3/3.9;border-radius:var(--r-3);overflow:hidden}
-.ab__ad{background:var(--sky-200)}.ab--b .ab__ad{background:var(--lens-200)}
-.ab__ad svg{position:absolute;left:0;bottom:0;width:100%;height:auto;aspect-ratio:3/4}
 .ab__ad p{position:absolute;left:7%;right:7%;top:7%;font-size:clamp(1rem,1.36vw,1.5rem)}
 .ab__say b{font:570 var(--t-lg)/1.1 var(--display);font-stretch:112%;letter-spacing:var(--tr-lg)}
 .mgr__note{grid-column:1/-1;color:var(--petrol-800);font-weight:500}

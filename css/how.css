@@ -52,11 +52,11 @@
 .site__pg>div:first-child{padding:5cqw 4cqw 5cqw 5cqw;display:flex;flex-direction:column;gap:2.2cqw;justify-content:center}
 .site__h{font:570 max(1.25rem,5.4cqw)/1.04 var(--display);font-stretch:112%;letter-spacing:-.035em;text-wrap:balance;margin-bottom:1cqw}
 .site__b{align-self:flex-start;margin-top:1cqw;padding:.6em 1.5em;border-radius:var(--r-2);background:var(--lens-600);color:#fff;font:600 max(1rem,2.1cqw)/1.2 var(--text)}
-.site__pic{background:var(--lens-200);border-radius:0 0 var(--r-5) 0;display:grid;place-items:end center;overflow:hidden}
-.site__pic svg{height:41cqw;width:auto;margin-bottom:-1px}
+.site__pic{position:relative;border-radius:0 0 var(--r-5) 0;overflow:hidden}
 .cur{position:absolute;left:56.5cqw;top:4.4cqw;width:max(1.75rem,4.6cqw)}
 
-.mail svg{width:100%;height:auto}
+.mail{container-type:inline-size}.mail .pic{position:static;height:auto;border-radius:var(--r-5)}
+.mail__line{position:absolute;left:19.500%;top:42%;width:61%;height:44%;display:grid;place-items:center;padding:0 5cqw;text-align:center;text-wrap:balance;color:var(--petrol-950);font:570 max(1.125rem,5.4cqw)/1.08 var(--display);font-stretch:112%;letter-spacing:-.03em}
 
 .desk{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
 .scr{position:relative;z-index:1;grid-area:1/1;width:62cqw;padding:4.6cqw 4.4cqw;rotate:-1.6deg;font-size:max(1.0625rem,2.6cqw);line-height:1.34;font-weight:500;display:grid;gap:.95em}
@@ -162,12 +162,10 @@
 .buy4__say{margin-top:1rem;font:570 var(--t-lg)/1.2 var(--display);font-stretch:108%;letter-spacing:var(--tr-lg);color:var(--petrol-950);min-height:3.6em;text-wrap:balance;text-align:center}
 @media(prefers-reduced-motion:reduce){.fr,.fr *{transition:none!important}}
 
-/* ---------- what we need: one shelf */
+/* ---------- what we need: four photos */
 .shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(1.25rem,3vw,3.5rem);position:relative}
 .shelf li{display:grid;grid-template-rows:auto auto 1fr;position:relative}
-.shelf__o{position:relative;z-index:1;padding-inline:4%;border-bottom:clamp(.75rem,1.2vw,1.25rem) solid var(--petrol-950);margin-inline:calc(clamp(1.25rem,3vw,3.5rem)/-2);padding-inline:calc(clamp(1.25rem,3vw,3.5rem)/2 + 5%)}
-.shelf li:first-child .shelf__o{border-radius:0 0 0 var(--r-1)}
-.shelf__o svg{width:100%;height:auto}
+.shelf__o{position:relative;aspect-ratio:4/3;border-radius:var(--r-5);overflow:hidden}
 .shelf h3{margin-top:var(--s-6)}
 .shelf p{margin-top:var(--s-2);max-width:17em;font-size:var(--t-md);line-height:1.4;color:var(--fg-2)}
 
@@ -209,7 +207,6 @@
   .done .phone{width:78%}
   .note .link{margin-left:0;display:flex}
   .shelf{column-gap:1rem}
-  .shelf__o{margin-inline:-.5rem;padding-inline:1rem}
   .shelf p{font-size:1.0625rem}
 }
 @media(max-width:60rem) and (min-height:46rem){.buy4{position:sticky;top:calc(var(--nav) + .25rem);z-index:2;box-shadow:0 .75rem 1.75rem oklch(20% .04 220/.28)}}

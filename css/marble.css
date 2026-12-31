@@ -16,17 +16,12 @@ body{position:relative}
 .a-edit,.t-deep{background:var(--petrol-950) var(--m-deep) 70% 40%/cover}
 .a-run{background:var(--lens-300) var(--m-gold) 40% 70%/cover;color:var(--petrol-950)}
 .a-post{background:var(--petrol-100) var(--m-pale) 60% 20%/cover}
-.step__art{background:var(--petrol-950) var(--m-deep) 30% 60%/160%}.step:nth-child(4) .step__art{background-position:90% 10%}.step:nth-child(5) .step__art{background-position:0 90%}
-.step--you .step__art{background:var(--lens-300) var(--m-gold) 10% 20%/160%;color:var(--petrol-950)}.step--you:nth-child(3) .step__art{background-position:85% 60%}.step--you:nth-child(6) .step__art{background-position:50% 100%}
 .ly--snd{background:var(--sky-300) var(--m-sky) 50%/cover}
 
-:is(.g-red,.jp-run,.site__pic,.buy4,.c-dog,.c-hair,.ab--b .ab__ad,.pay__to--us){background:var(--lens-300) var(--m-gold) 30% 40%/auto max(150%,56rem);color:var(--petrol-950)}
-.c-hair,.ab--b .ab__ad{background-position:90% 85%}.buy4{background-position:70% 10%}
-:is(.g-sky,.mgr__bar,.c-sun,.c-tree,.c-gym,.ab--a .ab__ad,.pay__to:not(.pay__to--us),.pick2--quote:has(:checked)){background:var(--sky-300) var(--m-sky) 60% 30%/auto max(150%,56rem)}
-.c-tree{background-position:10% 90%}.c-gym{background-position:95% 60%}
-:is(.g-deep,.c-tooth,.c-sheet,.sound){background:var(--petrol-950) var(--m-deep) 40% 60%/auto max(150%,56rem)}
-/* the television is dark, so its card gets a lighter green over the paint */
-.c-tv{background:linear-gradient(oklch(50% .1 172/.62) 0 0),var(--petrol-800) var(--m-red) 30% 70%/auto 56rem;color:#fff}
+:is(.jp-run,.buy4,.pay__to--us){background:var(--lens-300) var(--m-gold) 30% 40%/auto max(150%,56rem);color:var(--petrol-950)}
+.buy4{background-position:70% 10%}
+:is(.mgr__bar,.pay__to:not(.pay__to--us),.pick2--quote:has(:checked)){background:var(--sky-300) var(--m-sky) 60% 30%/auto max(150%,56rem)}
+:is(.sound){background:var(--petrol-950) var(--m-deep) 40% 60%/auto max(150%,56rem)}
 :is(.you a,.pick2--line:has(:checked)){background:var(--petrol-800) var(--m-red) 30% 70%/auto max(150%,56rem);color:#fff}
 .q4{background:var(--petrol-100) var(--m-pale) 20% 30%/cover;box-shadow:inset 0 0 0 2px var(--petrol-200)}
 

@@ -231,8 +231,14 @@ html:not(.js) .js-only{display:none}
 
 /* steps: red pictures are the client's turn, petrol ones are ours */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(2rem,3.4vw,3.25rem) clamp(1rem,1.6vw,1.75rem)}
+/* real photographs. .pic fills its box; .has-pic adds shade at the top so the words on it stay readable */
+.pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.has-pic{--tf:#fff;isolation:isolate;background:var(--petrol-950);color:#fff}
+.has-pic>.pic{z-index:-2}
+.has-pic::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 26 34/.86),rgb(0 26 34/.78) 40%,rgb(0 26 34/.34) 62%,transparent 80%)}
+.has-pic--bare::before{display:none}
 .step__art{position:relative;aspect-ratio:8/5;border-radius:var(--r-5);overflow:hidden;background:var(--petrol-800)}
-.step__art svg{width:100%;height:100%}
+.step__art .tag{z-index:1}
 .step--you .step__art{background:var(--lens-600)}
 .step .tag{position:absolute;left:1rem;top:1rem}
 .step h3{margin-top:var(--s-5)}

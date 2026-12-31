@@ -3,7 +3,7 @@
 .pv__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--s-8);align-items:center}
 .pv .lead{margin-top:var(--s-5);max-width:22em}
 .pv__grid>div{padding-block:2.5rem}
-.pv svg{overflow:visible;width:100%;margin-block:1.5rem 4rem}
+.pv__grid>.pv__pic{position:relative;aspect-ratio:13/10;border-radius:var(--r-5);overflow:hidden;margin-block:2.5rem 4rem;padding:0}
 .prose{line-height:1.62}
 .prose>section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:clamp(2rem,4vw,4.5rem)}
 .prose>section+section{margin-top:clamp(2.5rem,4vw,4rem)}
@@ -22,7 +22,7 @@
 .nb{white-space:nowrap}
 @media(max-width:60rem){
   .pv__grid{grid-template-columns:minmax(0,1fr);gap:0}.pv__grid>div{padding-block:1rem 0}
-  .pv svg{max-width:34rem;margin-inline:auto}
+  .pv__grid>.pv__pic{margin-block:1.5rem 3rem;aspect-ratio:3/2;padding:0}
   .prose>section{display:block}
   .prose h2+p,.prose h2+ul{margin-top:var(--s-3)}.prose h2:first-child+p{margin-top:var(--s-3)}
 }
