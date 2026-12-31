@@ -11,6 +11,6 @@
 ## Pages
 - [Services](https://onlinepresenceco.com/services/)
 - [How it works](https://onlinepresenceco.com/how-it-works/)
-- [Sample ad](https://onlinepresenceco.com/samples/)
+- [Samples](https://onlinepresenceco.com/samples/)
 - [FAQ](https://onlinepresenceco.com/faq/)
 - [Get a quote](https://onlinepresenceco.com/quote/)

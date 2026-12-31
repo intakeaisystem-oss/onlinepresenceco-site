@@ -1,8 +1,7 @@
-/* Online Presence Co.: menu focus, the website field, the quote form, videos and cards.
+/* Online Presence Co.: menu focus, the website field, the quote form and videos.
    Every page still reads without this file. */
 (() => {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const store = (k, v) => { try { return v === undefined ? sessionStorage.getItem(k) : v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) { return null; } };
 
 // The phone menu closes with Escape and keeps the keyboard inside while it is open.
@@ -45,9 +44,6 @@ players.forEach(box => {
   new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); }).observe(box);
 });
 
-// Pause: stops everything that moves by itself, on the whole page.
-$$('[data-stop]').forEach((b, _, all) => b.onclick = () => { const on = b.textContent === 'Pause'; all.forEach(x => x.textContent = on ? 'Play' : 'Pause'); dispatchEvent(new CustomEvent('hold', { detail: on })); });
-
 // Before and after: one file holds both pictures side by side, so they stay in step. The line between them can be dragged.
 $$('[data-pair]').forEach(box => {
   const v = $('video', box), cv = $('canvas', box), x = cv.getContext('2d'), range = $('input', box), words = $$('[data-at]', box.closest('.wrap')); let at = .5, raf = 0, touched = false, img = null;
@@ -71,15 +67,5 @@ $$('[data-pair]').forEach(box => {
   range.addEventListener('input', () => { touched = true; set(range.value / 100); });
   ['play', 'pause', 'seeked', 'loadeddata'].forEach(e => v.addEventListener(e, wake));
   new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); img = new Image(); img.onload = wake; img.src = v.dataset.poster; }, { rootMargin: '900px' }).observe(box);
-  /* it moves once by itself, to show that it can */
-  if (!calm) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); const t0 = performance.now(), run = n => { const t = (n - t0) / 2400; if (touched || t > 1) return touched || set(.5); set(.5 + Math.sin(t * Math.PI * 2) * .3 * (1 - t * .3)); requestAnimationFrame(run); }; requestAnimationFrame(run); }, { threshold: .6 }).observe(box);
-});
-
-// Cards: the buttons move one card at a time and switch off at each end.
-$$('[data-cards]').forEach(list => {
-  const back = $('[data-back]'), next = $('[data-next]'), step = () => list.children[1].offsetLeft - list.children[0].offsetLeft;
-  const move = d => list.scrollBy({ left: d * step(), behavior: calm ? 'auto' : 'smooth' });
-  const ends = () => { back.setAttribute('aria-disabled', list.scrollLeft < 4); next.setAttribute('aria-disabled', list.scrollLeft > list.scrollWidth - list.clientWidth - 4); };
-  back.onclick = () => move(-1); next.onclick = () => move(1); list.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); ends();
 });
 })();
