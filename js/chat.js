@@ -25,7 +25,7 @@
   const say = (q, a, to) => { bubble('us', a, to); talk = [...talk, { q, a, to }].slice(-20); store(talk); };
 
   /* the closest written answer, by the words in the question */
-  const words = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]+/g, ' ').split(' ').filter(w => w.length > 1 && !'the an is are am do does did you your we our us it to of for in on and or can could will would me my if be with this that what'.split(' ').includes(w));
+  const words = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]+/g, ' ').split(' ').filter(w => w.length > 1 && !'how get the an is are am do does did you your we our us it to of for in on and or can could will would me my if be with this that what'.split(' ').includes(w));
   const near = q => { const w = words(q); let best = null, top = 0; for (const a of data.answers) { const k = new Set(a.k.split(' ')), t = new Set(words(a.q)); let n = 0; for (const x of w) { if (k.has(x) || k.has(x + 's') || k.has(x.replace(/s$/, ''))) n += 2; if (t.has(x)) n += 1; } if (n > top) { top = n; best = a; } } return top >= 2 ? best : null; };
 
   const ask = async (q, id) => {

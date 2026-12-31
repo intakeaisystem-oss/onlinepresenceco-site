@@ -11,7 +11,7 @@
    "id": "cost",
    "q": "What does a video cost?",
    "a": "You get one written price before you agree to anything, and nothing is charged until you do. One video is fine. The number of videos, how much editing goes into them, where you’ll use them and for how long all change the price. Send your website and we’ll quote it.",
-   "k": "price prices pricing cost costs much rate rates charge expensive budget package packages quote",
+   "k": "price prices pricing cost costs much rate rates charge expensive budget package packages quote many cuesta cuanto precio cuestan",
    "to": "/quote/"
   },
   {
@@ -25,7 +25,7 @@
    "id": "camera",
    "q": "Who will be on camera?",
    "a": "The person in our samples. If your buyers need to see somebody else, film that person yourself and we’ll write the script and edit the footage.",
-   "k": "camera person actor actress presenter who creator woman girl face",
+   "k": "camera person actor actors actress presenter who creator woman girl face",
    "to": "/samples/"
   },
   {
@@ -74,7 +74,7 @@
    "id": "changes",
    "q": "What if we want changes?",
    "a": "You mark up the script before we film, which is when changes are easy. Your quote says how many changes to the finished video are included.",
-   "k": "change changes revision revisions edits redo unhappy like",
+   "k": "change changes revision revisions edits redo unhappy like hate dislike bad",
    "to": ""
   },
   {
@@ -109,14 +109,14 @@
    "id": "services",
    "q": "What do you do?",
    "a": "We write, film and edit short video ads with a real person on camera. We can also edit footage you already have, run the ads and post the videos for you. Take one part or all of it.",
-   "k": "services service do offer make help",
+   "k": "services service do offer make help restaurants restaurant business businesses industry",
    "to": "/services/"
   },
   {
    "id": "steps",
    "q": "How does it work?",
    "a": "You send your website. We write the opening line free. You approve the price and the script. Then we film it, edit it and send you the finished ad. Nothing is filmed until you say yes.",
-   "k": "how work works process steps",
+   "k": "work works process steps started begin",
    "to": "/how-it-works/"
   },
   {
