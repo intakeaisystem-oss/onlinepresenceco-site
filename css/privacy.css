@@ -3,7 +3,7 @@
 .pv__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--s-8);align-items:center}
 .pv .lead{margin-top:var(--s-5);max-width:22em}
 .pv__grid>div{padding-block:2.5rem}
-.pv svg{overflow:visible;width:100%;align-self:end;margin-top:1rem}
+.pv svg{overflow:visible;width:100%;margin-block:1.5rem 4rem}
 .prose{line-height:1.62}
 .prose>section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:clamp(2rem,4vw,4.5rem)}
 .prose>section+section{margin-top:clamp(2.5rem,4vw,4rem)}

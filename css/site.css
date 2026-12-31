@@ -7,43 +7,46 @@
 @font-face{font-family:"TikTok Sans";src:url(/fonts/tiktok-sans-opsz-wght.woff2) format("woff2");font-weight:400 700;font-display:swap}
 
 /* 2 ---------- tokens */
+/* sheets of the same paint, for panels and for browsers that cannot draw the live one */
+:root{--m-red:url(/assets/marble/teal.webp);--m-deep:url(/assets/marble/ink.webp);--m-sky:url(/assets/marble/celadon.webp);--m-pale:url(/assets/marble/pale.webp);--m-gold:url(/assets/marble/gold.webp)}
 :root{
-  /* Colour: three hues, one lightness ladder, so a step number means the same contrast in every scale. */
-  --petrol-50: oklch(98.2% 0.006 221); /* #f5fafc */
-  --petrol-100: oklch(95.7% 0.013 221); /* #e8f3f7 */
-  --petrol-200: oklch(90.5% 0.024 221); /* #cfe4eb */
-  --petrol-300: oklch(83.0% 0.036 221); /* #afcdd8 */
-  --petrol-400: oklch(73.5% 0.046 221); /* #8ab0be */
-  --petrol-500: oklch(64.0% 0.056 221); /* #6594a4 */
-  --petrol-600: oklch(55.5% 0.064 221); /* #457c8d */
-  --petrol-700: oklch(46.5% 0.068 221); /* #256274 */
-  --petrol-800: oklch(37.5% 0.063 221); /* #0d4858 */
-  --petrol-900: oklch(29.0% 0.052 221); /* #02313d */
-  --petrol-950: oklch(22.5% 0.042 221); /* #002029 */
+  /* Colour: Peacock marble. petrol = ink to celadon grey (text, dark areas), sky = celadon, lens = gold to amber (action).
+     The flowing paint behind the page takes its own colours from js/flow.js; panels use the sheets in /assets/marble. */
+  --petrol-50: oklch(98.2% 0.008 165); /* #f4fbf8 */
+  --petrol-100: oklch(95.7% 0.016 168); /* #e7f4ef */
+  --petrol-200: oklch(90.5% 0.03 172); /* #cde7dd */
+  --petrol-300: oklch(83% 0.042 178); /* #abd1c7 */
+  --petrol-400: oklch(73.5% 0.052 185); /* #84b4ad */
+  --petrol-500: oklch(62% 0.06 192); /* #59928f */
+  --petrol-600: oklch(52% 0.066 198); /* #347577 */
+  --petrol-700: oklch(42% 0.066 204); /* #11575e */
+  --petrol-800: oklch(33% 0.062 210); /* #003e47 */
+  --petrol-900: oklch(25% 0.054 220); /* #002733 */
+  --petrol-950: oklch(19% 0.044 230); /* #001723 */
 
-  --sky-50: oklch(97.5% 0.014 218); /* #edf9fd */
-  --sky-100: oklch(94.5% 0.030 218); /* #d8f2fa */
-  --sky-200: oklch(89.5% 0.055 218); /* #b4e6f5 */
-  --sky-300: oklch(82.5% 0.085 218); /* #83d4eb */
-  --sky-400: oklch(73.5% 0.105 218); /* #4eb9d5 */
-  --sky-500: oklch(64.0% 0.115 218); /* #009cba */
-  --sky-600: oklch(55.5% 0.100 218); /* #00809a */
-  --sky-700: oklch(46.5% 0.083 218); /* #026478 */
-  --sky-800: oklch(37.5% 0.068 218); /* #004959 */
-  --sky-900: oklch(29.0% 0.052 218); /* #00313c */
-  --sky-950: oklch(22.5% 0.041 218); /* #002028 */
+  --sky-50: oklch(97.5% 0.018 150); /* #effaf0 */
+  --sky-100: oklch(94.5% 0.036 155); /* #dbf4e2 */
+  --sky-200: oklch(89.5% 0.06 162); /* #bae9d0 */
+  --sky-300: oklch(82.5% 0.085 172); /* #8ad8bf */
+  --sky-400: oklch(73.5% 0.105 178); /* #52bfa9 */
+  --sky-500: oklch(62% 0.108 184); /* #0c9b8d */
+  --sky-600: oklch(52% 0.092 190); /* #007975 */
+  --sky-700: oklch(43% 0.076 195); /* #005c5d */
+  --sky-800: oklch(33% 0.06 202); /* #003e42 */
+  --sky-900: oklch(25% 0.05 210); /* #00282f */
+  --sky-950: oklch(19% 0.04 220); /* #001820 */
 
-  --lens-50: oklch(97.5% 0.012 18); /* #fff4f4 */
-  --lens-100: oklch(94.5% 0.026 18); /* #fee6e6 */
-  --lens-200: oklch(89.5% 0.054 18); /* #fecfcf */
-  --lens-300: oklch(82.5% 0.097 18); /* #feacae */
-  --lens-400: oklch(73.5% 0.162 18); /* #fe7a82 */
-  --lens-500: oklch(64.0% 0.225 18); /* #f63656 */
-  --lens-600: oklch(55.5% 0.222 18); /* #d6013e */
-  --lens-700: oklch(46.5% 0.186 18); /* #a9012f */
-  --lens-800: oklch(37.5% 0.150 18); /* #7d0021 */
-  --lens-900: oklch(29.0% 0.110 18); /* #550515 */
-  --lens-950: oklch(22.5% 0.080 18); /* #39050d */
+  --lens-50: oklch(97.5% 0.018 88); /* #fcf6e9 */
+  --lens-100: oklch(94.5% 0.04 86); /* #f9eccf */
+  --lens-200: oklch(89.5% 0.075 84); /* #f4d9a4 */
+  --lens-300: oklch(83% 0.115 80); /* #efbf6c */
+  --lens-400: oklch(76% 0.14 74); /* #e5a23a */
+  --lens-500: oklch(70% 0.15 64); /* #de871e */
+  --lens-600: oklch(55% 0.135 48); /* #af541c */
+  --lens-700: oklch(46.5% 0.118 44); /* #8d3f18 */
+  --lens-800: oklch(30% 0.06 200); /* #00363a */
+  --lens-900: oklch(25% 0.054 215); /* #002832 */
+  --lens-950: oklch(19% 0.044 228); /* #001723 */
 
 
   --white:#fff;
@@ -82,11 +85,11 @@
 
 /* 3 ---------- tones: a section says its colour once, everything inside follows. The header borrows the tone under it. */
 [data-tone]{background:var(--bg);color:var(--fg);--focus:var(--fg)}
-:root,[data-tone=pale]{--bg:var(--petrol-100);--fg:var(--petrol-950);--fg-2:var(--petrol-700);--soft:var(--petrol-200);--btn:var(--lens-600);--btn-hover:var(--lens-700);--btn-fg:#fff;--dot:var(--lens-600)}
-[data-tone=white]{--bg:var(--white);--fg:var(--petrol-950);--fg-2:var(--petrol-700);--soft:var(--petrol-100);--btn:var(--lens-600);--btn-hover:var(--lens-700);--btn-fg:#fff;--dot:var(--lens-600)}
-[data-tone=sky]{--bg:var(--sky-300);--fg:var(--petrol-950);--fg-2:var(--petrol-900);--soft:var(--sky-200);--btn:var(--petrol-950);--btn-hover:var(--petrol-800);--btn-fg:#fff;--dot:var(--lens-600)}
-[data-tone=red]{--bg:var(--lens-600);--fg:#fff;--fg-2:var(--lens-50);--soft:var(--lens-700);--btn:var(--petrol-950);--btn-hover:var(--petrol-800);--btn-fg:#fff;--dot:var(--sky-300)}
-[data-tone=deep]{--bg:var(--petrol-900);--fg:#fff;--fg-2:var(--petrol-200);--soft:var(--petrol-800);--btn:var(--lens-600);--btn-hover:var(--lens-700);--btn-fg:#fff;--dot:var(--lens-500)}
+:root,[data-tone=pale]{--sheet:var(--m-pale);--bg:var(--petrol-100);--fg:var(--petrol-950);--fg-2:var(--petrol-700);--soft:var(--petrol-200);--btn:var(--lens-600);--btn-hover:var(--lens-700);--btn-fg:#fff;--dot:var(--lens-600)}
+[data-tone=white]{--sheet:var(--m-pale);--bg:var(--white);--fg:var(--petrol-950);--fg-2:var(--petrol-700);--soft:var(--petrol-100);--btn:var(--lens-600);--btn-hover:var(--lens-700);--btn-fg:#fff;--dot:var(--lens-600)}
+[data-tone=sky]{--sheet:var(--m-sky);--bg:var(--sky-200);--fg:var(--petrol-950);--fg-2:var(--petrol-900);--soft:oklch(100% 0 0/.55);--btn:var(--petrol-950);--btn-hover:var(--petrol-800);--btn-fg:#fff;--dot:var(--lens-600)}
+[data-tone=red]{--bg:var(--petrol-800);--fg:#fff;--fg-2:var(--lens-50);--soft:oklch(20% .05 225/.66);--btn:var(--lens-300);--btn-hover:var(--lens-200);--btn-fg:var(--petrol-950);--dot:var(--lens-400);--sheet:var(--m-red)}
+[data-tone=deep]{--bg:var(--petrol-900);--fg:#fff;--fg-2:var(--petrol-200);--soft:oklch(100% 0 0/.13);--btn:var(--lens-300);--btn-hover:var(--lens-200);--btn-fg:var(--petrol-950);--dot:var(--lens-400);--sheet:var(--m-deep)}
 
 /* 4 ---------- base */
 *,*::before,*::after{box-sizing:border-box}

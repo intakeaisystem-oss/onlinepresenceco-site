@@ -212,5 +212,5 @@
   .shelf__o{margin-inline:-.5rem;padding-inline:1rem}
   .shelf p{font-size:1.0625rem}
 }
-@media(max-width:60rem) and (min-height:46rem){.buy4{position:sticky;top:calc(var(--nav) + .25rem);z-index:2;box-shadow:0 .75rem 0 #fff,0 -.5rem 0 #fff}}
+@media(max-width:60rem) and (min-height:46rem){.buy4{position:sticky;top:calc(var(--nav) + .25rem);z-index:2;box-shadow:0 .75rem 1.75rem oklch(20% .04 220/.28)}}
 @media(max-width:23.5rem){.buy4{grid-template-columns:7.5rem minmax(0,1fr)}.hero__act .btn{padding-inline:1rem}}

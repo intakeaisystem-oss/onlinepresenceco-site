@@ -21,8 +21,8 @@
 .flat{outline:0;height:auto}
 .flat::after{content:"";width:100%;height:3px;border-radius:3px;background:var(--sky-300)}
 /* the playhead runs up to the missing frame and stops there */
-.head{position:absolute;top:0;bottom:-.5rem;left:calc((100% - 2.5rem)*8.6/18.4 + 1.25rem);width:4px;margin-left:-2px;background:var(--petrol-950)}
-.head::before{content:"";position:absolute;top:0;left:50%;width:1.75rem;height:1.625rem;margin-left:-.875rem;border-radius:.375rem .375rem .875rem .875rem;background:var(--petrol-950)}
+.head{position:absolute;top:0;bottom:-.5rem;left:calc((100% - 2.5rem)*8.6/18.4 + 1.25rem);width:5px;margin-left:-2.5px;background:var(--lens-500);border-radius:3px;box-shadow:0 0 0 2px #fff}
+.head::before{content:"";position:absolute;top:0;left:50%;width:1.75rem;height:1.625rem;margin-left:-.875rem;border-radius:.375rem .375rem .875rem .875rem;background:var(--lens-500);box-shadow:0 0 0 2px #fff}
 @keyframes stuck{0%,18%{transform:none}32%{transform:translateX(-24vw)}78%{transform:none}84%{transform:translateX(-.7vw)}90%,100%{transform:none}}
 .motion .head{animation:stuck 3.6s var(--out) .6s 2 both;animation-timing-function:cubic-bezier(.45,.05,.55,.95)}
 @media(max-width:60rem){

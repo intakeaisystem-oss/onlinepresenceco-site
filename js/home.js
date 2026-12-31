@@ -107,5 +107,5 @@
 
   /* drawings that only move while they are on screen */
   const live = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', motion && e.isIntersecting)), { threshold: .15 });
-  $$('.a-edit, .xg').forEach(e => live.observe(e));
+  $$('.a-edit').forEach(e => live.observe(e));
 })();

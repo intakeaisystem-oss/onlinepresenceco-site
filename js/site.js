@@ -28,17 +28,17 @@
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.style.cssText = p.style.cssText; v.dataset.loop = ''; if ('pair' in p.dataset) v.dataset.pair = '';
     p.replaceWith(v);
   });
-  const site = window.site = { motion, halted: !motion, onhalt: [] };
+  const keep = v => { try { if (v) sessionStorage.setItem('opc_still', v); return sessionStorage.getItem('opc_still'); } catch (x) { return null; } };
+  const site = window.site = { motion, halted: !motion || keep() === '1', onhalt: [] };
   const seen = new Set(), loops = $$('video[data-loop]');
   const run = site.run = v => { !site.halted && seen.has(v) && !document.hidden && !v.dataset.hold ? v.play().catch(() => {}) : v.pause(); };
   const io = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); run(e.target); }));
   loops.forEach(v => io.observe(v));
   document.addEventListener('visibilitychange', () => loops.forEach(run));
-  $$('[data-pause]').forEach(b => {
-    const say = () => { b.setAttribute('aria-pressed', site.halted); b.setAttribute('aria-label', site.halted ? 'Play moving pictures' : 'Pause moving pictures'); root.classList.toggle('halted', site.halted); };
-    say();
-    b.addEventListener('click', () => { site.halted = !site.halted; say(); loops.forEach(run); });
-  });
+  /* every pause button on the page says the same thing, and the choice lasts for the visit */
+  const stops = $$('[data-pause]'), say = () => { stops.forEach(b => { b.setAttribute('aria-pressed', site.halted); b.setAttribute('aria-label', site.halted ? 'Play moving pictures' : 'Pause moving pictures'); }); root.classList.toggle('halted', site.halted); };
+  say();
+  stops.forEach(b => b.addEventListener('click', () => { site.halted = !site.halted; keep(site.halted ? '1' : '0'); say(); loops.forEach(run); }));
 
   /* sample player: a script you can tap, one ad, three picks */
   $$('.player').forEach(player => {
