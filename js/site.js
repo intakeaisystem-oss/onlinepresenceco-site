@@ -35,6 +35,11 @@
   const io = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); run(e.target); }));
   loops.forEach(v => io.observe(v));
   document.addEventListener('visibilitychange', () => loops.forEach(run));
+  /* Chrome slows the whole page to the speed of its videos, thirty pictures a second. A one-pixel video at sixty, playing only while another one plays, keeps scrolling smooth */
+  const sixty = document.createElement('video'); Object.assign(sixty, { muted: true, loop: true, playsInline: true, src: '/assets/loops/sixty.mp4' }); sixty.setAttribute('aria-hidden', 'true'); sixty.tabIndex = -1;
+  sixty.style.cssText = 'position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:.01;pointer-events:none;z-index:1';
+  const pace = e => { if (e.target === sixty) return; const on = $$('video').some(v => v !== sixty && !v.paused); if (on && !sixty.isConnected) document.body.append(sixty); on ? sixty.play().catch(() => {}) : sixty.pause(); };
+  ['play', 'pause', 'ended'].forEach(n => document.addEventListener(n, pace, true));
   /* every pause button on the page says the same thing, and the choice lasts for the visit */
   const stops = $$('[data-pause]'), say = () => { stops.forEach(b => { b.setAttribute('aria-pressed', site.halted); b.setAttribute('aria-label', site.halted ? 'Play moving pictures' : 'Pause moving pictures'); }); root.classList.toggle('halted', site.halted); };
   say();

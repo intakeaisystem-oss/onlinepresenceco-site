@@ -10,6 +10,8 @@
 
   /* 1. opening row: its middle ad is the player's own frame, scaled down into the row */
   const rail = $('.rail'), track = $('.rail__track'), lead = $('.col--lead'), player = $('.player'), frame = $('.player__frame'), inner = $('.player__in'), nav = $('.nav');
+  /* each moving part gets its own style: a value set on a parent makes the browser restyle everything inside it, every picture */
+  const cols = $$('.col', track).filter(c => c !== lead), side = cols.map(c => c.compareDocumentPosition(lead) & 4 ? -1 : 1), note = $('.rail__note'), ui = $$('.player__say>*,.picks,.player__bar', player); let rr = -1, part = -1, seen = -1, noted = -1;
   const rowLoops = $$('video', track); let resting = false, m, last = -1, back = true;
   /* while one ad grows the others hold still: fewer videos to decode, one thing to follow */
   const rest = on => { if (on === resting) return; resting = on; rowLoops.forEach(v => { v.dataset.hold = on ? '1' : ''; run(v); }); };
@@ -21,7 +23,7 @@
     m.s0 = lead.offsetHeight / frame.offsetHeight; 
     /* one column: the ad lands while the player is still coming up, so nobody stops on a lone picture */
     m.end = Math.max(1, docTop(player) - nav.offsetHeight - (oneCol.matches ? vh * .35 : 0));
-    last = -1; if (!motion) track.style.setProperty('--x', -m.lc + 'px');
+    last = rr = part = seen = noted = -1; track.style.setProperty('--x', -m.lc + 'px');
   }
   function place() {
     let p = clamp(scrollY / m.end); if (p > .985) p = 1; rest(p > .04);
@@ -30,12 +32,12 @@
     /* back in the opening the row shows its own first ad again, never the same one twice */
     if (p < .4 && !back) { back = true; site.first && site.first(); } else if (p > .6) back = false;
     const e = inout(p), s = lerp(m.s0, 1, e);
-    track.style.setProperty('--x', -m.lc + 'px');
     frame.style.transform = p === 1 ? 'none' : `translate(${lerp(m.rx - m.px, 0, e)}px,${lerp(m.ry - m.py, 0, p)}px) scale(${s})`;
-    inner.style.setProperty('--rr', lerp(16, 24, e) / s + 'px');
-    rail.parentNode.style.setProperty('--note', clamp(1 - p * 5));
-    rail.style.setProperty('--part', e * m.vw * .2 + 'px');
-    player.style.setProperty('--ui', oneCol.matches ? 1 : clamp((p - .55) / .3));
+    const r = Math.round(lerp(16, 24, e) / s), n = clamp(1 - p * 5), x = Math.round(e * m.vw * .2), u = oneCol.matches ? 1 : clamp((p - .55) / .3);
+    if (r !== rr) inner.style.setProperty('--rr', (rr = r) + 'px'); /* a new corner means drawing the ad again, so only in whole steps */
+    if (n !== noted) { noted = n; if (note) note.style.opacity = n; }
+    if (x !== part) { part = x; cols.forEach((c, i) => { c.style.transform = `translateX(${x * side[i]}px)`; }); }
+    if (u !== seen) { seen = u; ui.forEach(el => { el.style.opacity = u; }); }
     last = p;
   }
 
@@ -61,6 +63,7 @@
   let tm, tp = -1, shown = -1;
   const seg = (p, a, b, ease = inout) => ease(clamp((p - a) / (b - a)));
   function takeAt(p) {
+    if (p > .2 && pair.preload !== 'auto') pair.preload = 'auto'; /* ready before it is needed */
     const open = seg(p, .06, .22) * (1 - seg(p, .69, .8)), k = tm.small ? .52 : 1, u = tm.h / 700 * k;
     stack.style.transform = `translateY(${open * (tm.small ? 4 : 9)}%) scale(${lerp(1, tm.scale, open)}) rotateX(${open * 55}deg)`;
     turn.style.transform = `rotateZ(${open * -40}deg)`;
@@ -84,15 +87,15 @@
   }
 
   /* 3. thirty seconds: the playhead crosses as the strip passes */
-  const strip = $('.strip'), beats = $$('.beat__art'), tb = $('.strip__head b'), secs = [0, 4, 10, 19, 25, 30]; let am;
-  function anaMeasure() { const b = strip.getBoundingClientRect(); am = beats.map(x => { const r = x.getBoundingClientRect(); return upright.matches ? [r.top - b.top, r.bottom - b.top] : [r.left - b.left, r.right - b.left]; }); }
+  const strip = $('.strip'), beats = $$('.beat__art'), veil = $('.strip__veil'), head = $('.strip__head'), tb = $('b', head), secs = [0, 4, 10, 19, 25, 30]; let am, ax = -1, as = -1;
+  function anaMeasure() { ax = -1; const b = strip.getBoundingClientRect(); am = beats.map(x => { const r = x.getBoundingClientRect(); return upright.matches ? [r.top - b.top, r.bottom - b.top] : [r.left - b.left, r.right - b.left]; }); }
   function anaTick() {
     const r = strip.getBoundingClientRect(), vh = innerHeight; if (r.top > vh * 1.2 || r.bottom < -vh * .2) return;
     const t = 30 * (upright.matches ? clamp((vh * .66 - r.top) / r.height) : clamp((vh * .82 - r.top) / (vh * .6)));
     let i = 0; while (i < 4 && t >= secs[i + 1]) i++;
     const end = am[4][1], half = upright.matches ? 16 : 28, x = Math.min(end - 3, lerp(am[i][0], am[i][1], (t - secs[i]) / (secs[i + 1] - secs[i])));
-    strip.style.setProperty('--px', x + 'px'); strip.style.setProperty('--tx', clamp(x, half, end - half) - x + 'px'); /* the time tag never leaves the strip */
-    tb.textContent = '0:' + String(Math.floor(t)).padStart(2, '0');
+    if (x !== ax) { ax = x; veil.style.setProperty('--px', x + 'px'); head.style.setProperty('--px', x + 'px'); head.style.setProperty('--tx', clamp(x, half, end - half) - x + 'px'); } /* the time tag never leaves the strip */
+    if (Math.floor(t) !== as) { as = Math.floor(t); tb.textContent = '0:' + String(as).padStart(2, '0'); }
   }
 
   const all = () => { measure(); if (motion) { takeMeasure(); anaMeasure(); } };
