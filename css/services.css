@@ -12,9 +12,9 @@
 .job__pic :is(img,video){width:100%;height:100%;object-fit:cover}
 .jp-film{gap:.05em;background:none}
 .jp-film>:is(img,video){flex:1;min-width:0;border-radius:.1em}
-.jp-film>:nth-child(1){flex:1.5;object-position:50% 57%}.jp-film>:nth-child(2){object-position:50% 72%}.jp-film>:nth-child(3){object-position:60% 62%}
+.jp-film>:nth-child(1){flex:1.5;object-position:50% 64%}.jp-film>:nth-child(2){object-position:50% 72%}.jp-film>:nth-child(3){object-position:60% 62%}
 .jp-edit i{position:relative;overflow:hidden;border-radius:.1em}
-.jp-edit img{object-position:50% 55%}
+.jp-edit img{object-position:50% 52%}
 .jp-edit .gap{flex:.42;margin-inline:.04em;border-radius:0;background:repeating-linear-gradient(115deg,var(--petrol-700) 0 3px,transparent 3px 10px)}
 .jp-edit .jp-head{position:absolute;top:0;bottom:0;left:31%;width:4px;border-radius:4px;background:var(--lens-500)}
 .motion .jp-head{animation:jp-head 7s var(--inout) infinite alternate}
@@ -64,7 +64,7 @@
 .sheet1__ok svg{width:7.4em;fill:none;stroke:var(--petrol-950);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .film__out{position:absolute;right:0;top:50%;translate:0 -50%;width:36cqw}
 .film__out .phone{aspect-ratio:9/14}
-.film__out .phone :is(img,video){object-position:50% 100%}
+.film__out .phone :is(img,video){object-position:50% 0}
 .parts{display:grid;gap:clamp(1rem,1.7vw,1.75rem);margin:0}
 .parts dt{font:570 var(--t-lg)/1.15 var(--display);font-stretch:112%;letter-spacing:var(--tr-lg)}
 .parts dd{margin:.25rem 0 0;color:var(--fg-2);line-height:1.42}
@@ -82,7 +82,7 @@
 .lane{position:relative}
 .lane li{position:absolute;top:0;height:100%;left:calc(var(--a)*1%);width:calc(var(--w)*1%);padding-inline:2px}
 .lane li>b{display:block;height:100%;overflow:hidden;border-radius:var(--r-2)}
-.lane img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:scale(var(--z,1.3));transform-origin:50% 66%}
+.lane img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(var(--z,1.3));transform-origin:50% 52%}
 .junk span{display:grid;place-items:center;height:100%;border-radius:var(--r-2);padding:.4rem;text-align:center;font-weight:600;font-size:clamp(.875rem,1.15vw,1.25rem);line-height:1.15;color:var(--petrol-800);background:repeating-linear-gradient(115deg,var(--petrol-200) 0 2px,var(--petrol-100) 2px 11px)}
 .flow{width:100%;height:100%}
 .flow polygon{fill:var(--sky-200)}
@@ -170,15 +170,16 @@
   .sheet1__ok{flex-wrap:wrap;gap:.25em 1em}
   .parts{grid-template-columns:1fr 1fr;gap:var(--s-5) var(--s-4)}.parts div:last-child{grid-column:1/-1}
   /* the take stands up: long on the left, short on the right */
-  .reel__stage{grid-template:auto 47rem/minmax(0,1fr) 3.25rem minmax(0,1.15fr);column-gap:0;row-gap:var(--s-3)}
+  .reel__stage{grid-template:auto 60rem/minmax(0,1fr) 3.25rem minmax(0,1.15fr);column-gap:0;row-gap:var(--s-3)}
   .reel__name{font-size:1.1875rem;margin:0;position:static}
   .reel__name--a{grid-area:1/1}.reel__name--b{grid-area:1/3}
   .lane--take{grid-area:2/1}.lane--cut{grid-area:2/3}
   .flow--h{display:none}.flow--v{display:block;grid-area:2/2}
   .lane li{left:0;width:100%;top:calc(var(--a)*1%);height:calc(var(--w)*1%);padding:2px 0}
   .lane--cut li:first-child b{border-radius:var(--r-4) var(--r-4) var(--r-2) var(--r-2)}.lane--cut li:last-child b{border-radius:var(--r-2) var(--r-2) var(--r-4) var(--r-4)}
-  .lane img{object-position:50% 55%}
-  .lane--cut .cap{left:0;right:0;white-space:nowrap;font-size:1rem}
+  .lane img{object-position:50% 53%;transform:none}
+  .lane--cut img{object-position:50% 60%}
+  .lane--cut .cap{left:0;right:0;bottom:.25rem;white-space:nowrap;font-size:.875rem}
   .hire__act{flex-wrap:nowrap}.hire__act .btn{padding-inline:min(4vw,1.375rem)}
   .mgr{grid-template-columns:minmax(0,1fr)}
   .mgr__main{padding:1rem;gap:.75rem}

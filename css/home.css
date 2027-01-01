@@ -25,7 +25,7 @@
 .col--lead{--side:0}
 /* the outer ads lose their top eighth: car roof and warning label */
 .col--ad:not(.col--lead){aspect-ratio:9/14}
-.col--ad:not(.col--lead) .page>*{object-position:50% 100%}
+.col--ad:not(.col--lead) .page>*{object-position:50% 0}
 .col--feed{aspect-ratio:46/100;container-type:size}
 .feed,.page{height:100%}
 .feed{display:flex;flex-direction:column;gap:var(--g);transform:translateY(calc(var(--i,0)*-1*(100% + var(--g))));transition:transform 1s var(--inout)}
@@ -68,7 +68,7 @@
 .a-film .phone{position:absolute;width:36%;aspect-ratio:9/17.2;right:6.5%;top:8%;display:flex;flex-direction:column}
 .phone__top{flex:1;min-height:0;display:flex;align-items:flex-end;gap:.5rem;padding:0 6% 4%;color:#fff;font:600 clamp(.875rem,1.15vw,1.25rem)/1.4 var(--text)}
 .phone__top .mark{width:1.4em;height:1.4em}
-.a-film .phone :is(video,img){flex:none;height:auto;aspect-ratio:9/14;object-position:50% 100%}
+.a-film .phone :is(video,img){flex:none;height:auto;aspect-ratio:9/14;object-position:50% 0}
 .a-film .note{position:absolute;left:7%;top:9%;width:38%;padding:clamp(1rem,1.9vw,1.875rem)}
 .a-film .note small{display:block;font-size:var(--t-sm);color:var(--petrol-700);margin-bottom:.5em}
 .a-film .note p{font-size:clamp(1.0625rem,1.65vw,1.75rem);line-height:1.3;font-weight:500}
@@ -76,7 +76,7 @@
 .shots small{display:block;font-size:var(--t-sm);color:var(--petrol-700);margin-bottom:.6em}
 .shots ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.375rem,.7vw,.75rem)}
 .shots li{font-weight:600;font-size:clamp(.875rem,1.05vw,1.0625rem);line-height:1.2;color:var(--petrol-950)}
-.a-film .shots img{display:block;width:100%;height:auto;aspect-ratio:1/1.12;object-fit:cover;object-position:50% 82%;border-radius:var(--r-1);margin-bottom:.45em}
+.a-film .shots img{display:block;width:100%;height:auto;aspect-ratio:1/1.12;object-fit:cover;object-position:50% 72%;border-radius:var(--r-1);margin-bottom:.45em}
 
 .a-edit{--panel:var(--petrol-900);color:#fff}
 .tl{position:absolute;inset:11% 0 11% 8%;display:grid;grid-template-rows:1rem 4fr 1.1fr 1.6fr;gap:var(--s-3)}
@@ -221,13 +221,13 @@
   .col .tile .script p{font-size:1rem}
   .col--near .page:nth-child(2) .tile{flex-grow:1}
   .svc__art,.svc:nth-child(n+3) .svc__art{height:clamp(14rem,58vw,24rem)}.svc:first-child .svc__art{height:clamp(19rem,88vw,32rem)}
-  .serv{gap:1.75rem}.svc__cap{margin-top:var(--s-3)}
+  .serv{gap:1.75rem 0}.svc__cap{margin-top:var(--s-3)}
   .a-film .phone{width:44%;right:4%;top:11%}
   .phone__top{justify-content:flex-end}
   .a-film .note{width:51%;left:4%;top:5%;z-index:1;padding:.875rem}
   .a-film .shots{left:4%;width:51%;bottom:5%;padding:.75rem}.shots li{font-size:0}.a-film .shots img{margin:0}
   .acct{font-size:1.5rem;gap:.625rem}
-  .tl__track,.tl__rule{width:170%}
+  .tl__track,.tl__rule{width:170%}.tl__track span:not(:nth-child(3)) img{object-position:50% 62%!important}
   .strip{--aw:40%;--sec:2rem}
   .beat{column-gap:var(--s-4)}
   .beat h3{margin-top:var(--s-2)}

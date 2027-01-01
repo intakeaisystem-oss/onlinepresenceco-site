@@ -23,6 +23,6 @@
   };
   const ask = () => { if (near && !tick) tick = requestAnimationFrame(draw); };
   new IntersectionObserver(es => { near = es[0].isIntersecting; last = -1; near ? ask() : 0; }, { rootMargin: '20% 0px' }).observe(stage);
-  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', () => { last = -1; ask(); });
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', () => { last = -1; draw(); });
   draw();
 })();

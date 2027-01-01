@@ -20,7 +20,7 @@
 .show .pick[aria-pressed=true]{display:none}
 .show .pick i{height:auto;width:100%;aspect-ratio:9/13.6;border-radius:var(--r-3);box-shadow:none}
 /* trimmed at the car roof only: whole head, shoulders and caption stay in */
-.show .pick :is(img,video){width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.show .pick :is(img,video){width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .show .pick span{display:block;height:3.25rem;margin-top:var(--s-3);color:var(--fg-2);font-size:var(--t-sm);line-height:1.3}
 .show .pick b{font-size:1.0625rem;margin-bottom:.15rem;line-height:1.15;color:var(--fg);text-wrap:wrap}
 @media(hover:hover){.show .pick:hover b{text-decoration:underline;text-underline-offset:.25em}}

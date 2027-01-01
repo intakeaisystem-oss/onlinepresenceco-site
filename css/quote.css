@@ -83,7 +83,7 @@
 .q:has([data-sent].on) :is(.q__say,.q__stage,.q__or){display:none}
 .done{margin:auto;width:min(100%,calc((100svh - var(--nav) - 12rem)*.643),24rem)}
 .done__ad{border:.5rem solid var(--petrol-950);border-radius:var(--r-5);background:var(--petrol-950);overflow:hidden;box-shadow:var(--lift)}
-.done__ad :is(img,video){width:100%;aspect-ratio:9/14;object-fit:cover;object-position:50% 100%;border-radius:calc(var(--r-5) - .5rem)}
+.done__ad :is(img,video){width:100%;aspect-ratio:9/14;object-fit:cover;object-position:50% 0;border-radius:calc(var(--r-5) - .5rem)}
 .done b{font-family:var(--display);font-stretch:112%;font-weight:570}
 .done p{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);margin-top:var(--s-5)}
 .q__form>.sent.on{max-width:38rem;padding-block:clamp(0rem,4vw,4rem)}
